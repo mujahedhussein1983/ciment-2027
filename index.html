@@ -1,0 +1,2249 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Ciment 2027 • v4.6</title>
+  <meta name="description" content="حاسبة الرواتب وساعات العمل والنسخ الاحتياطي - Ciment 2027 v4.6" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Crect x='14' y='34' width='10' height='16' rx='3' fill='%23ccfbf1'/%3E%3Crect x='27' y='24' width='10' height='26' rx='3' fill='%235eead4'/%3E%3Crect x='40' y='16' width='10' height='34' rx='3' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --teal: #0f766e;
+      --teal-d: #0d645d;
+      --teal-dd: #0b4f4a;
+      --teal-bg: #f0fdfa;
+      --teal-bd: #99f6e4;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --bd: #e2e8f0;
+      --bd-2: #cbd5e1;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-bd: #a7f3d0;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --rose-bd: #fecdd3;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fcd34d;
+      --blue: #1d4ed8;
+      --blue-bg: #eff6ff;
+      --blue-bd: #bfdbfe;
+      --shadow: 0 1px 3px rgba(15, 23, 42, .06);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 118, 110, .28);
+      --radius: 16px;
+    }
+
+    html.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --bd: #334155;
+      --bd-2: #475569;
+      --teal-bg: rgba(15, 118, 110, .22);
+      --teal-bd: #115e59;
+      --emerald-bg: rgba(6, 78, 59, .38);
+      --emerald-bd: #065f46;
+      --rose-bg: rgba(136, 19, 55, .36);
+      --rose-bd: #9f1239;
+      --amber-bg: rgba(120, 53, 15, .35);
+      --amber-bd: #92400e;
+      --blue-bg: rgba(30, 58, 138, .35);
+      --blue-bd: #1e40af;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 0 12px; }
+    .space > * + * { margin-top: 12px; }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dd));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(255, 255, 255, .15);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 14px; font-weight: 800; line-height: 1.15; }
+    .brand-sub { font-size: 10px; opacity: .82; font-weight: 700; }
+
+    .month-bar {
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(255, 255, 255, .14);
+      padding: 4px; border-radius: 12px;
+    }
+    .month-btn {
+      width: 28px; height: 28px; border-radius: 8px; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .month-btn:hover { background: rgba(255, 255, 255, .18); }
+    .month-label {
+      color: #fff; font-size: 12px; font-weight: 800;
+      padding: 4px 8px; border-radius: 8px; white-space: nowrap;
+    }
+    .month-label:hover { background: rgba(255, 255, 255, .16); }
+
+    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      position: relative;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, .24); }
+    .dot-online {
+      position: absolute; top: 4px; left: 4px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4ade80; border: 1.5px solid var(--teal-dd);
+    }
+
+    main { padding-top: 12px; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-click {
+      width: 100%; text-align: right; display: flex;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .card-click:hover { border-color: var(--teal-bd); }
+    .card-title { font-size: 13px; font-weight: 800; margin: 0 0 10px; }
+
+    .muted { color: var(--muted); }
+    .xs { font-size: 11px; }
+    .xxs { font-size: 10px; }
+    .bold { font-weight: 700; }
+    .ebold { font-weight: 800; }
+    .ltr { direction: ltr; unicode-bidi: embed; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .flex { display: flex; align-items: center; gap: 8px; }
+    .wrap { flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 560px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 800;
+      transition: transform .08s, background .15s, opacity .15s;
+      text-align: center;
+    }
+    .btn:active:not(:disabled) { transform: scale(.98); }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-d); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-soft { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-bd); }
+    html.dark .btn-soft { color: #5eead4; }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--bd-2); }
+    .btn-outline:hover:not(:disabled) { background: var(--card-2); }
+    .btn-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd); }
+    html.dark .btn-amber { color: #fcd34d; }
+    .btn-danger-soft { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-bd); }
+    html.dark .btn-danger-soft { color: #fda4af; }
+    .btn-blue-soft { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-bd); }
+    html.dark .btn-blue-soft { color: #93c5fd; }
+    .btn-emerald-soft { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-bd); }
+    html.dark .btn-emerald-soft { color: #6ee7b7; }
+    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 10px; }
+
+    .google-btn {
+      width: 100%; max-width: 300px; height: 44px;
+      border-radius: 999px; border: 1px solid var(--bd-2);
+      background: var(--card); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 13px; font-weight: 800; box-shadow: var(--shadow);
+    }
+    .google-btn:hover:not(:disabled) { background: var(--card-2); }
+
+    label.fld-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .inp, .sel {
+      width: 100%; padding: 8px 10px; border-radius: 11px;
+      border: 1px solid var(--bd-2); background: var(--card-2);
+      font-size: 13px; font-weight: 800; outline: none;
+    }
+    .inp:focus, .sel:focus { border-color: var(--teal); }
+    .inp:disabled { opacity: .55; }
+
+    /* Hero */
+    .hero {
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-d), var(--teal-dd));
+      color: #fff;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-amt { font-size: 30px; font-weight: 800; letter-spacing: -.5px; margin-top: 4px; }
+    .hero-badge {
+      background: rgba(255, 255, 255, .15);
+      border-radius: 12px; padding: 6px 10px; text-align: center; flex-shrink: 0;
+    }
+    .hero-foot {
+      margin-top: 14px; padding-top: 11px;
+      border-top: 1px solid rgba(255, 255, 255, .18);
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px; font-size: 11px;
+    }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+    .diff-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 800;
+    }
+    .diff-up { background: rgba(52, 211, 153, .22); color: #d1fae5; }
+    .diff-dn { background: rgba(251, 113, 133, .24); color: #ffe4e6; }
+
+    /* Boxes */
+    .stat-box {
+      border-radius: 12px; padding: 10px; border: 1px solid var(--bd); background: var(--card-2);
+    }
+    .stat-emerald { background: var(--emerald-bg); border-color: var(--emerald-bd); color: var(--emerald); }
+    html.dark .stat-emerald { color: #6ee7b7; }
+    .stat-rose { background: var(--rose-bg); border-color: var(--rose-bd); color: var(--rose); }
+    html.dark .stat-rose { color: #fda4af; }
+    .stat-amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber); }
+    html.dark .stat-amber { color: #fcd34d; }
+    .stat-teal { background: var(--teal-bg); border-color: var(--teal-bd); color: var(--teal); }
+    html.dark .stat-teal { color: #5eead4; }
+    .stat-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
+
+    .banner {
+      border-radius: 14px; padding: 12px; border: 1px solid var(--amber-bd);
+      background: var(--amber-bg); color: var(--amber); font-size: 12px;
+    }
+    html.dark .banner { color: #fde68a; }
+    .banner-err {
+      border-color: var(--rose-bd); background: var(--rose-bg); color: var(--rose);
+    }
+    html.dark .banner-err { color: #fecdd3; }
+    .banner-ok {
+      border-color: var(--emerald-bd); background: var(--emerald-bg); color: var(--emerald);
+    }
+    html.dark .banner-ok { color: #a7f3d0; }
+
+    /* Quick actions */
+    .quick-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 12px 8px; border-radius: 15px; border: 1px solid var(--bd);
+      background: var(--card); font-size: 11px; font-weight: 800; box-shadow: var(--shadow);
+    }
+    .quick-btn.primary {
+      background: var(--teal-bg); border-color: var(--teal-bd); color: var(--teal);
+    }
+    html.dark .quick-btn.primary { color: #5eead4; }
+
+    /* Day rows */
+    .day-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 9px 10px; border-radius: 14px;
+      border: 1px solid var(--bd); background: var(--card); text-align: right;
+    }
+    .day-row.fri { background: var(--rose-bg); border-color: var(--rose-bd); }
+    .day-row.sat { background: var(--emerald-bg); border-color: var(--emerald-bd); }
+    .day-row.today { box-shadow: 0 0 0 2px var(--teal); }
+    .day-num {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; background: var(--bg); flex-shrink: 0;
+    }
+    .fri .day-num { background: rgba(225, 29, 72, .16); color: var(--rose); }
+    .sat .day-num { background: rgba(5, 150, 105, .16); color: var(--emerald); }
+    .chip {
+      padding: 2px 6px; border-radius: 7px; font-size: 11px; font-weight: 800;
+      background: var(--bg); color: var(--text);
+    }
+    .chip-125 { background: var(--emerald-bg); color: var(--emerald); }
+    .chip-150 { background: var(--rose-bg); color: var(--rose); }
+    .chip-kh { background: var(--amber-bg); color: var(--amber); }
+    html.dark .chip-125 { color: #6ee7b7; }
+    html.dark .chip-150 { color: #fda4af; }
+    html.dark .chip-kh { color: #fcd34d; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--bd); background: var(--card); }
+    table.slip-tbl { width: 100%; border-collapse: collapse; text-align: center; font-size: 11px; }
+    table.slip-tbl th, table.slip-tbl td { border: 1px solid var(--bd); padding: 6px 4px; }
+    table.slip-tbl thead th { background: var(--teal); color: #fff; font-weight: 800; }
+    table.slip-tbl tr.alt { background: var(--card-2); }
+    table.slip-tbl tr.fri { background: var(--rose-bg); }
+    table.slip-tbl tr.sat { background: var(--emerald-bg); }
+    table.slip-tbl tr.adj { background: var(--amber-bg); color: var(--amber); font-weight: 700; }
+    html.dark table.slip-tbl tr.adj { color: #fde68a; }
+    table.slip-tbl tr.tot { background: var(--teal); color: #fff; font-weight: 800; }
+    table.slip-tbl tr.clickable { cursor: pointer; }
+    table.slip-tbl tr.clickable:hover { filter: brightness(.97); }
+
+    .items-list {
+      border-radius: 12px; border: 1px solid var(--bd);
+      background: var(--card-2); padding: 0 12px;
+    }
+    .item-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 9px 0; font-size: 12px;
+      border-bottom: 1px solid var(--bd);
+    }
+    .item-row:last-child { border-bottom: 0; }
+
+    .net-box {
+      border-radius: 14px; background: var(--teal); color: #fff;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Annual chart */
+    .chart-box {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px;
+      align-items: end; height: 150px; padding: 10px 4px 0;
+    }
+    .bar-col {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      height: 100%; justify-content: flex-end; cursor: pointer;
+    }
+    .bar-fill {
+      width: 100%; max-width: 24px; border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #14b8a6, var(--teal));
+      min-height: 4px; opacity: .88;
+    }
+    .bar-fill.empty { background: var(--bd); opacity: .55; }
+    .bar-lbl { font-size: 9px; font-weight: 800; color: var(--muted); }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; inset-inline: 0; z-index: 40;
+      background: var(--card); border-top: 1px solid var(--bd);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, .06);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-inner {
+      max-width: 720px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 8px 2px; font-size: 10px; font-weight: 800; color: var(--muted);
+    }
+    .nav-btn.active { color: var(--teal); }
+    html.dark .nav-btn.active { color: #5eead4; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(15, 23, 42, .56); backdrop-filter: blur(2px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-card {
+      width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--bd);
+      border-radius: 20px; padding: 16px; box-shadow: 0 24px 48px rgba(0, 0, 0, .28);
+    }
+    .modal-card.wide { max-width: 520px; }
+
+    /* Drive file list */
+    .drive-file {
+      border: 1px solid var(--bd); border-radius: 12px; padding: 10px;
+      background: var(--card-2); display: flex; flex-direction: column; gap: 8px;
+    }
+    .drive-file-name { font-size: 12px; font-weight: 800; word-break: break-all; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      z-index: 120; background: #0f172a; color: #fff;
+      padding: 10px 16px; border-radius: 14px; font-size: 12px; font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .3); max-width: calc(100vw - 24px);
+      text-align: center;
+    }
+    .toast.err { background: #991b1b; }
+
+    /* PIN screen */
+    .pin-screen {
+      position: fixed; inset: 0; z-index: 100;
+      background: linear-gradient(160deg, var(--teal-dd), #0f172a);
+      color: #fff; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .pin-card {
+      width: 100%; max-width: 340px; background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .18); border-radius: 22px;
+      padding: 22px; text-align: center; backdrop-filter: blur(8px);
+    }
+
+    /* Switch/seg */
+    .seg {
+      display: inline-flex; gap: 4px; padding: 4px;
+      border-radius: 12px; border: 1px solid var(--bd); background: var(--card);
+    }
+    .seg button { padding: 6px 12px; border-radius: 9px; font-size: 11px; font-weight: 800; color: var(--muted); }
+    .seg button.active { background: var(--teal); color: #fff; }
+
+    details.help-box {
+      border: 1px solid var(--bd); border-radius: 12px;
+      padding: 8px 10px; background: var(--card-2); font-size: 11px;
+    }
+    details.help-box summary { cursor: pointer; font-weight: 800; }
+    details.help-box ol { margin: 6px 0 0; padding-inline-start: 18px; color: var(--muted); }
+
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .print-only { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff !important; color: #000 !important; padding-bottom: 0 !important; }
+      .no-print, .app-header, .bottom-nav, .toast, .modal-backdrop { display: none !important; }
+      .print-only { display: block !important; }
+      .card, .table-wrap { box-shadow: none !important; border-color: #cbd5e1 !important; }
+      table.slip-tbl { font-size: 9px !important; }
+      table.slip-tbl th, table.slip-tbl td { padding: 3px 2px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =================== CONSTANTS & CONFIG =================== */
+    const APP_VERSION = 'v4.6';
+    const STORAGE_KEY = 'ciment_2027_app_data_v2';
+    const LAST_BACKUP_KEY = 'ciment_2027_last_backup_at';
+    const BACKUP_DISMISSED_KEY = 'ciment_2027_backup_dismissed_at';
+    const LAST_CLOUD_BACKUP_KEY = 'ciment_2027_last_cloud_backup';
+    const DRIVE_RETENTION_KEY = 'ciment_2027_drive_retention';
+    const DARK_MODE_KEY = 'ciment_2027_dark_mode';
+    const PIN_HASH_KEY = 'ciment_2027_pin_hash';
+    const PIN_SALT_KEY = 'ciment_2027_pin_salt';
+    const DRIVE_REDIRECT_FLAG = 'ciment_drive_redirect_pending';
+
+    const DRIVE_FOLDER_NAME = 'Ciment 2027 Backups';
+    const DRIVE_BACKUP_PREFIX = 'Ciment_2027_Backup_';
+    const DRIVE_SEARCH_PREFIX = 'Ciment_2027_Backup';
+    const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+    const DRIVE_FILES_API = 'https://www.googleapis.com/drive/v3/files';
+    const DRIVE_UPLOAD_API = 'https://www.googleapis.com/upload/drive/v3/files';
+    const HOSTED_APP_URL = 'https://ais-pre-yrtielpdu3yu5nta24ppet-726092111575.europe-west2.run.app/?openDrive=1';
+
+    // Public Firebase Web config (identical to Ciment 2027 v4.6 for Google Drive OAuth)
+    const FIREBASE_CONFIG = {
+      projectId: 'gen-lang-client-0873713517',
+      appId: '1:687923810383:web:d8a24fbcad1362bfaf5a3a',
+      apiKey: 'AIzaSyBNaw7dL-1F7cLh2fdCj-MR_-KCaQPqvJQ',
+      authDomain: 'gen-lang-client-0873713517.firebaseapp.com',
+      storageBucket: 'gen-lang-client-0873713517.firebasestorage.app',
+      messagingSenderId: '687923810383',
+    };
+
+    const DEVELOPER_NAME = 'Mujahed Hussein';
+    const DEVELOPER_FACEBOOK = 'https://www.facebook.com/mujahed.hussein';
+    const DEVELOPER_WHATSAPP = 'https://wa.me/972568404055?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%85%D8%AC%D8%A7%D9%87%D8%AF%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20Ciment%202027';
+
+    const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const DAYS_AR = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+    const DEFAULT_SETTINGS = { baseRate: 35.41, dailyAllowance: 5, savingsPct: 6, taxB1: 3666, taxB2: 9532 };
+    const DEFAULT_PRESETS = [
+      { label: 'صباحي', in: '07:00', out: '16:00' },
+      { label: 'صباحي +2', in: '07:00', out: '18:00' },
+      { label: 'مسائي', in: '18:00', out: '05:00' },
+      { label: 'جمعة', in: '07:00', out: '15:00' },
+    ];
+
+    /* =================== INLINE SVG ICONS =================== */
+    const ICONS = {
+      home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+      calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>',
+      calCheck: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/>',
+      receipt: '<path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+      chart: '<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+      cloud: '<path d="M17.5 19H7a4.5 4.5 0 0 1-.8-8.9A5.5 5.5 0 0 1 16.9 9 4 4 0 0 1 17.5 19z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+      chevronR: '<path d="M9 6l6 6-6 6"/>',
+      chevronL: '<path d="M15 6l-6 6 6 6"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      unlock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.8"/>',
+      printer: '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>',
+      excel: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18M13 13l4 4M17 13l-4 4"/>',
+      download: '<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>',
+      upload: '<path d="M12 15V3M7 8l5-5 5 5M4 19h16"/>',
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+      trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/>',
+      refresh: '<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>',
+      x: '<path d="M6 6l12 12M18 6L6 18"/>',
+      check: '<path d="M5 12l5 5L20 7"/>',
+      shield: '<path d="M12 2l8 4v6c0 5-3.4 9.7-8 10-4.6-.3-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>',
+      folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+      ext: '<path d="M14 4h6v6M20 4L10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+      logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+      loader: '<path d="M12 2a10 10 0 1 0 10 10"/>',
+    };
+    const ico = (name, size = 18, cls = '') =>
+      `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+    const googleLogo = () =>
+      `<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+
+    /* =================== HELPERS =================== */
+    const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const round2 = (v) => Math.round(((Number.isFinite(v) ? v : 0) + Number.EPSILON) * 100) / 100;
+    const normNum = (s) => String(s ?? '')
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+      .replace(/[٫,،]/g, '.')
+      .replace(/\s+/g, '')
+      .trim();
+    const toFiniteNum = (v, fb = 0) => {
+      if (v === null || v === undefined || v === '') return fb;
+      const c = typeof v === 'string' ? normNum(v) : v;
+      if (c === '' || c === '.' || c === '-') return fb;
+      const n = Number(c);
+      return Number.isFinite(n) ? n : fb;
+    };
+    const toNonNegNum = (v, fb = 0) => Math.max(0, toFiniteNum(v, fb));
+    const fmtMoney = (v) => (Number.isFinite(v) ? v : 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtHrs = (v) => (Number.isFinite(v) ? v : 0).toFixed(2);
+    const fmtHrsCompact = (v) => String(round2(Number.isFinite(v) ? v : 0));
+    const fmtBytes = (sz) => {
+      const b = Number(sz || 0);
+      if (!Number.isFinite(b) || b <= 0) return '—';
+      if (b < 1024) return `${b} B`;
+      if (b < 1048576) return `${(b / 1024).toFixed(1)} KB`;
+      return `${(b / 1048576).toFixed(2)} MB`;
+    };
+    const fmtDateAr = (ts) => {
+      if (!ts) return 'لم يُسجل بعد';
+      const d = new Date(ts);
+      if (Number.isNaN(d.getTime())) return '—';
+      return d.toLocaleString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    };
+    const monthKey = (y, m) => `${y}-${m}`;
+    const daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+    const isValidTime = (s) => typeof s === 'string' && /^([01]\d|2[0-3]):([0-5]\d)$/.test(s.trim());
+    const toMins = (s) => { const [h, m] = s.trim().split(':'); return Number(h) * 60 + Number(m); };
+
+    const emptyExtras = () => ({ manual150: 0, stamp100: 0, stamp125: 0, stamp150: 0, khofesh: 0, moneyExtra: 0, savingsEnabled: true, manualTaxEnabled: false, manualTaxValue: 0 });
+    const emptyMonth = () => ({ days: {}, extras: emptyExtras(), locked: false });
+    const defaultState = () => ({
+      year: 2027, month: 0, workerName: '',
+      settings: { ...DEFAULT_SETTINGS },
+      presets: DEFAULT_PRESETS.map((p) => ({ ...p })),
+      monthsData: {},
+    });
+
+    function sanitizeSettings(raw) {
+      const s = raw && typeof raw === 'object' ? raw : {};
+      const b1 = toNonNegNum(s.taxB1, DEFAULT_SETTINGS.taxB1);
+      const b2 = Math.max(b1, toNonNegNum(s.taxB2, DEFAULT_SETTINGS.taxB2));
+      return {
+        baseRate: round2(toNonNegNum(s.baseRate, DEFAULT_SETTINGS.baseRate)),
+        dailyAllowance: round2(toNonNegNum(s.dailyAllowance, DEFAULT_SETTINGS.dailyAllowance)),
+        savingsPct: Math.min(100, round2(toNonNegNum(s.savingsPct, DEFAULT_SETTINGS.savingsPct))),
+        taxB1: round2(b1),
+        taxB2: round2(b2),
+      };
+    }
+    function sanitizePresets(raw) {
+      if (!Array.isArray(raw) || !raw.length) return DEFAULT_PRESETS.map((p) => ({ ...p }));
+      const out = raw.filter((p) => p && typeof p.label === 'string' && p.label.trim() && isValidTime(p.in) && isValidTime(p.out))
+        .map((p) => ({ label: p.label.trim(), in: p.in.trim(), out: p.out.trim() }));
+      return out.length ? out : DEFAULT_PRESETS.map((p) => ({ ...p }));
+    }
+    function sanitizeDay(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const inT = isValidTime(raw.in) ? raw.in.trim() : '';
+      const outT = isValidTime(raw.out) ? raw.out.trim() : '';
+      const manual150 = round2(toNonNegNum(raw.manual150, 0));
+      const khofesh = round2(toNonNegNum(raw.khofesh, 0));
+      if (!inT && !outT && manual150 === 0 && khofesh === 0) return null;
+      return { in: inT, out: outT, manual150, khofesh };
+    }
+    function sanitizeExtras(raw) {
+      const e = raw && typeof raw === 'object' ? raw : {};
+      return {
+        manual150: round2(toNonNegNum(e.manual150, 0)),
+        stamp100: round2(toFiniteNum(e.stamp100, 0)),
+        stamp125: round2(toFiniteNum(e.stamp125, 0)),
+        stamp150: round2(toFiniteNum(e.stamp150, 0)),
+        khofesh: round2(toNonNegNum(e.khofesh, 0)),
+        moneyExtra: round2(toFiniteNum(e.moneyExtra, 0)),
+        savingsEnabled: e.savingsEnabled === undefined ? true : Boolean(e.savingsEnabled),
+        manualTaxEnabled: Boolean(e.manualTaxEnabled),
+        manualTaxValue: round2(toNonNegNum(e.manualTaxValue, 0)),
+      };
+    }
+    function sanitizeMonth(raw) {
+      const m = raw && typeof raw === 'object' ? raw : {};
+      const days = {};
+      if (m.days && typeof m.days === 'object') {
+        for (const [k, v] of Object.entries(m.days)) {
+          const dn = Number(k);
+          if (!Number.isInteger(dn) || dn < 1 || dn > 31) continue;
+          const clean = sanitizeDay(v);
+          if (clean) days[String(dn)] = clean;
+        }
+      }
+      return { days, extras: sanitizeExtras(m.extras), locked: Boolean(m.locked) };
+    }
+    function sanitizeMonths(raw) {
+      const out = {};
+      if (!raw || typeof raw !== 'object') return out;
+      for (const [k, v] of Object.entries(raw)) {
+        if (/^\d{4}-([0-9]|1[01])$/.test(k)) out[k] = sanitizeMonth(v);
+      }
+      return out;
+    }
+    function hasMonthData(md) {
+      if (!md) return false;
+      if (Object.keys(md.days).length > 0) return true;
+      const ex = md.extras;
+      return ex.manual150 > 0 || ex.stamp100 !== 0 || ex.stamp125 !== 0 || ex.stamp150 !== 0 || ex.khofesh > 0 || ex.moneyExtra !== 0 || ex.manualTaxEnabled;
+    }
+    function parseState(raw) {
+      if (!raw || typeof raw !== 'object') return defaultState();
+      const src = raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data) ? raw.data : raw;
+      const y = Math.trunc(toFiniteNum(src.year, 2027));
+      const mo = Math.trunc(toFiniteNum(src.month, 0));
+      return {
+        year: y >= 2020 && y <= 2050 ? y : 2027,
+        month: mo >= 0 && mo <= 11 ? mo : 0,
+        workerName: typeof src.workerName === 'string' ? src.workerName.trim() : '',
+        settings: sanitizeSettings(src.settings),
+        presets: sanitizePresets(src.presets),
+        monthsData: sanitizeMonths(src.monthsData),
+      };
+    }
+    const peekMonth = (st, y, m) => st.monthsData[monthKey(y, m)] || emptyMonth();
+
+    /* =================== CALCULATIONS =================== */
+    function calcDay(entry, dow) {
+      const manual150 = round2(toNonNegNum(entry?.manual150, 0));
+      const khofesh = round2(toNonNegNum(entry?.khofesh, 0));
+      const inS = isValidTime(entry?.in) ? entry.in.trim() : '';
+      const outS = isValidTime(entry?.out) ? entry.out.trim() : '';
+      if (!inS || !outS || inS === outS) {
+        return { worked: false, netHours: 0, h100: 0, h125: 0, h150: manual150, manual150, khofesh, durationRaw: 0, breakDeducted: false, isLongShift: false };
+      }
+      const inM = toMins(inS), outM = toMins(outS);
+      let diff = outM - inM;
+      if (diff < 0) diff += 1440;
+      const raw = diff / 60;
+      const brk = raw > 5;
+      const net = Math.max(0, brk ? raw - 1 : raw);
+      let h100 = 0, h125 = 0, h150 = 0;
+      if (dow === 5) h150 = net;
+      else if (dow === 6) h125 = net;
+      else {
+        const cap = Math.floor(inM / 60) >= 18 ? 7 : 8;
+        h100 = Math.min(cap, net);
+        h125 = Math.min(2, Math.max(0, net - h100));
+        h150 = Math.max(0, net - h100 - h125);
+      }
+      return { worked: true, netHours: round2(net), h100: round2(h100), h125: round2(h125), h150: round2(h150 + manual150), manual150, khofesh, durationRaw: round2(raw), breakDeducted: brk, isLongShift: raw > 18 };
+    }
+
+    function calcTax(gross, settings) {
+      const base = Math.max(0, Math.round(Number.isFinite(gross) ? gross : 0));
+      const b1 = Number.isFinite(settings.taxB1) ? Math.max(0, settings.taxB1) : DEFAULT_SETTINGS.taxB1;
+      const b2 = Math.max(b1, Number.isFinite(settings.taxB2) ? Math.max(0, settings.taxB2) : DEFAULT_SETTINGS.taxB2);
+      const t1 = round2(Math.min(base, b1) * 0.08);
+      const t2 = round2(Math.max(0, Math.min(base, b2) - b1) * 0.12);
+      const t3 = round2(Math.max(0, base - b2) * 0.16);
+      return { base, tax1: t1, tax2: t2, tax3: t3, totalTax: round2(t1 + t2 + t3), b1Cap: b1, b2Cap: b2 };
+    }
+
+    function calcMonth(st, year, month) {
+      const md = peekMonth(st, year, month);
+      const ex = md.extras;
+      const dim = daysInMonth(year, month);
+      const rows = [];
+      let workDaysCount = 0, sumH100 = 0, sumH125 = 0, sumH150 = 0, sumDailyM150 = 0, dailyKh = 0;
+
+      for (let d = 1; d <= dim; d++) {
+        const dow = new Date(year, month, d).getDay();
+        const entry = md.days[String(d)] || { in: '', out: '', manual150: 0, khofesh: 0 };
+        const hours = calcDay(entry, dow);
+        if (hours.worked) workDaysCount++;
+        sumH100 += hours.h100; sumH125 += hours.h125; sumH150 += hours.h150;
+        sumDailyM150 += hours.manual150; dailyKh += hours.khofesh;
+        rows.push({
+          day: d, dow, dayNameAr: DAYS_AR[dow], entry, hours,
+          isFriday: dow === 5, isSaturday: dow === 6,
+          hasAnyData: Boolean(entry.in) || Boolean(entry.out) || entry.manual150 > 0 || entry.khofesh > 0,
+        });
+      }
+
+      sumH100 = round2(sumH100); sumH125 = round2(sumH125); sumH150 = round2(sumH150);
+      sumDailyM150 = round2(sumDailyM150); dailyKh = round2(dailyKh);
+      const m150 = round2(ex.manual150), s100 = round2(ex.stamp100), s125 = round2(ex.stamp125), s150 = round2(ex.stamp150);
+      const mKh = round2(ex.khofesh), totalKh = round2(dailyKh + mKh);
+      const totalH100 = round2(sumH100 + s100);
+      const totalH125 = round2(sumH125 + s125);
+      const totalH150 = round2(sumH150 + s150 + m150);
+      const totalH100WithKh = round2(totalH100 + totalKh);
+      const totalWorkedHours = round2(totalH100 + totalH125 + totalH150 + totalKh);
+
+      const rate100 = round2(st.settings.baseRate);
+      const rate125 = round2(st.settings.baseRate * 1.25);
+      const rate150 = round2(st.settings.baseRate * 1.5);
+      const pay100 = round2(totalH100 * rate100);
+      const pay125 = round2(totalH125 * rate125);
+      const pay150 = round2(totalH150 * rate150);
+      const khPay = round2(totalKh * rate100);
+      const pay100WithKh = round2(pay100 + khPay);
+
+      const savingsEnabled = ex.savingsEnabled;
+      const milkAllowance = savingsEnabled ? round2(workDaysCount * st.settings.dailyAllowance) : 0;
+      const moneyExtra = round2(ex.moneyExtra);
+      const grossSalary = round2(pay100WithKh + pay125 + pay150 + milkAllowance + moneyExtra);
+      const savings = savingsEnabled ? round2(pay100WithKh * (st.settings.savingsPct / 100)) : 0;
+      const taxBreakdown = calcTax(grossSalary, st.settings);
+      const totalTax = ex.manualTaxEnabled ? round2(ex.manualTaxValue) : taxBreakdown.totalTax;
+      const netSalary = round2(grossSalary - totalTax - savings);
+
+      return {
+        year, month, dim, rows, workDaysCount, sumH100, sumH125, sumH150, sumDailyM150, dailyKh,
+        m150, s100, s125, s150, mKh, totalKh, totalH100, totalH125, totalH150, totalH100WithKh, totalWorkedHours,
+        rate100, rate125, rate150, pay100, pay125, pay150, khPay, pay100WithKh,
+        milkAllowance, moneyExtra, grossSalary, savingsEnabled, savings,
+        manualTaxEnabled: ex.manualTaxEnabled, manualTaxValue: ex.manualTaxValue,
+        taxBreakdown, totalTax, netSalary, locked: md.locked, hasData: hasMonthData(md),
+      };
+    }
+
+    function calcAnnual(st, year) {
+      const months = [];
+      let active = 0, net = 0, gross = 0, tax = 0, sav = 0, milk = 0, extra = 0, days = 0, hrs = 0, maxNet = 0;
+      for (let m = 0; m < 12; m++) {
+        const s = calcMonth(st, year, m);
+        months.push({ m, name: MONTHS_AR[m], s });
+        if (s.hasData) {
+          active++; net += s.netSalary; gross += s.grossSalary; tax += s.totalTax;
+          sav += s.savings; milk += s.milkAllowance; extra += s.moneyExtra;
+          days += s.workDaysCount; hrs += s.totalWorkedHours;
+          if (s.netSalary > maxNet) maxNet = s.netSalary;
+        }
+      }
+      return {
+        year, months, active, totalNet: round2(net), totalGross: round2(gross), totalTax: round2(tax),
+        totalSavings: round2(sav), totalMilk: round2(milk), totalExtra: round2(extra),
+        totalDays: days, totalHours: round2(hrs), avgNet: active ? round2(net / active) : 0, maxNet: round2(maxNet),
+      };
+    }
+
+    /* =================== LOCAL STORAGE & INDEXEDDB =================== */
+    const DB_NAME = 'Ciment2027BackupDB';
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('no-idb'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('snapshots')) db.createObjectStore('snapshots');
+          if (!db.objectStoreNames.contains('rolling_snapshots')) db.createObjectStore('rolling_snapshots', { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbSaveState(st) {
+      try {
+        const db = await openDB();
+        const tx = db.transaction('snapshots', 'readwrite');
+        tx.objectStore('snapshots').put({ state: st, savedAt: Date.now() }, 'latest');
+        db.close();
+      } catch { /* ignore */ }
+    }
+    async function idbLoadState() {
+      try {
+        const db = await openDB();
+        const data = await new Promise((resolve) => {
+          const req = db.transaction('snapshots', 'readonly').objectStore('snapshots').get('latest');
+          req.onsuccess = () => resolve(req.result?.state || null);
+          req.onerror = () => resolve(null);
+        });
+        db.close();
+        return data ? parseState(data) : null;
+      } catch { return null; }
+    }
+    async function idbSaveRolling(st, reason) {
+      try {
+        const db = await openDB();
+        const tx = db.transaction('rolling_snapshots', 'readwrite');
+        const store = tx.objectStore('rolling_snapshots');
+        store.put({ id: Date.now(), reason: reason || 'auto', state: st });
+        const all = await new Promise((r) => { const q = store.getAll(); q.onsuccess = () => r(q.result || []); q.onerror = () => r([]); });
+        all.sort((a, b) => b.id - a.id);
+        for (const old of all.slice(10)) store.delete(old.id);
+        db.close();
+      } catch { /* ignore */ }
+    }
+    async function idbLatestRolling() {
+      try {
+        const db = await openDB();
+        const all = await new Promise((resolve) => {
+          const q = db.transaction('rolling_snapshots', 'readonly').objectStore('rolling_snapshots').getAll();
+          q.onsuccess = () => resolve(q.result || []);
+          q.onerror = () => resolve([]);
+        });
+        db.close();
+        all.sort((a, b) => b.id - a.id);
+        return all[0] || null;
+      } catch { return null; }
+    }
+
+    function readLS(k, fb = '') { try { return localStorage.getItem(k) ?? fb; } catch { return fb; } }
+    function writeLS(k, v) { try { localStorage.setItem(k, String(v)); } catch { /* ignore */ } }
+    function removeLS(k) { try { localStorage.removeItem(k); } catch { /* ignore */ } }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return parseState(JSON.parse(raw));
+      } catch { return null; }
+    }
+    function persistState(st) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch { /* ignore */ }
+      idbSaveState(st);
+    }
+
+    function buildBackupPayload(st) {
+      return JSON.stringify({ app: 'Ciment 2027', version: APP_VERSION, exportedAt: new Date().toISOString(), data: st }, null, 2);
+    }
+    function inspectBackup(rawJson) {
+      const parsed = JSON.parse(rawJson);
+      const st = parseState(parsed);
+      let monthsCount = 0, activeDaysCount = 0;
+      for (const md of Object.values(st.monthsData)) {
+        if (hasMonthData(md)) monthsCount++;
+        activeDaysCount += Object.keys(md.days).length;
+      }
+      return {
+        workerName: st.workerName, monthsCount, activeDaysCount,
+        exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : null,
+        appVersion: typeof parsed.version === 'string' ? parsed.version : null,
+      };
+    }
+    function applyBackup(current, rawJson, mode) {
+      const incoming = parseState(JSON.parse(rawJson));
+      if (mode === 'replace') return { ...incoming, year: incoming.year || current.year, month: incoming.month ?? current.month };
+      const merged = { ...current.monthsData };
+      for (const [k, md] of Object.entries(incoming.monthsData)) {
+        if (hasMonthData(md) || md.locked || !merged[k]) merged[k] = md;
+      }
+      return {
+        year: current.year, month: current.month,
+        workerName: incoming.workerName || current.workerName,
+        settings: current.settings,
+        presets: incoming.presets.length ? incoming.presets : current.presets,
+        monthsData: merged,
+      };
+    }
+    function driveFileName(d = new Date()) {
+      const p = (n) => String(n).padStart(2, '0');
+      return `${DRIVE_BACKUP_PREFIX}${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}.json`;
+    }
+    function getFilesToPrune(files, keep) {
+      if (!keep || keep <= 0 || files.length <= keep) return [];
+      return [...files].sort((a, b) => new Date(b.modifiedTime || 0) - new Date(a.modifiedTime || 0)).slice(keep);
+    }
+
+    /* =================== PIN HASH =================== */
+    function genSalt() {
+      const b = new Uint8Array(16);
+      if (window.crypto?.getRandomValues) crypto.getRandomValues(b);
+      else for (let i = 0; i < b.length; i++) b[i] = Math.floor(Math.random() * 256);
+      return Array.from(b).map((x) => x.toString(16).padStart(2, '0')).join('');
+    }
+    async function hashPin(pin, salt) {
+      const input = `${salt}:${pin}:ciment2027`;
+      if (window.crypto?.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+        return Array.from(new Uint8Array(buf)).map((x) => x.toString(16).padStart(2, '0')).join('');
+      }
+      let h1 = 0xdeadbeef ^ input.length, h2 = 0x41c6ce57 ^ input.length;
+      for (let i = 0; i < input.length; i++) {
+        const c = input.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 2654435761);
+        h2 = Math.imul(h2 ^ c, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+    }
+
+    /* =================== GOOGLE DRIVE (LAZY FIREBASE AUTH + REST API v3) =================== */
+    let fbMods = null;
+    let fbAuth = null;
+    let fbProvider = null;
+    let driveFolderId = null;
+
+    const isHttpOrigin = () => location.protocol === 'https:' || location.protocol === 'http:';
+    const isEmbeddedFrame = () => { try { return window.self !== window.top; } catch { return true; } };
+
+    async function ensureFirebase() {
+      if (!isHttpOrigin()) {
+        const e = new Error('LOCAL_FILE');
+        e.code = 'local-file-origin';
+        throw e;
+      }
+      if (!fbMods) {
+        const [appMod, authMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+        ]);
+        fbMods = { appMod, authMod };
+        const app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(FIREBASE_CONFIG);
+        fbAuth = authMod.getAuth(app);
+        fbProvider = new authMod.GoogleAuthProvider();
+        fbProvider.addScope(DRIVE_SCOPE);
+        fbProvider.setCustomParameters({ prompt: 'select_account' });
+      }
+      return { auth: fbAuth, provider: fbProvider, authMod: fbMods.authMod };
+    }
+
+    function friendlyAuthError(err) {
+      const code = err?.code || '';
+      const embedded = isEmbeddedFrame();
+      if (code === 'local-file-origin') {
+        return { message: 'Google يمنع تسجيل الدخول من الملفات المحلية (file://). افتح التطبيق من رابط الموقع لربط Google Drive.' };
+      }
+      if (code === 'auth/popup-blocked') {
+        return {
+          suggestRedirect: !embedded, suggestOpenExternal: embedded,
+          message: embedded
+            ? 'المتصفح حظر النافذة المنبثقة داخل إطار المعاينة. افتح التطبيق في متصفح مستقل.'
+            : 'المتصفح حظر النافذة المنبثقة. جرّب «تسجيل الدخول بدون نافذة منبثقة (للهاتف)» أو اسمح بالنوافذ المنبثقة.',
+        };
+      }
+      if (code === 'auth/popup-closed-by-user') {
+        return { suggestRedirect: !embedded, message: 'تم إغلاق نافذة تسجيل الدخول قبل إتمام الربط. جرّب خيار الهاتف بالأسفل.' };
+      }
+      if (code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/web-storage-unsupported') {
+        return { suggestOpenExternal: true, message: 'هذا المتصفح الداخلي لا يدعم تسجيل الدخول. افتح التطبيق في Chrome أو Safari.' };
+      }
+      if (code === 'auth/unauthorized-domain') {
+        return { message: `النطاق الحالي (${location.hostname}) غير مُصرّح له في إعدادات Google/Firebase. افتح التطبيق من رابط الموقع الرسمي.` };
+      }
+      if (code === 'auth/network-request-failed' || String(err?.message || '').includes('Failed to fetch')) {
+        return { message: 'تعذر الاتصال بخوادم Google. تحقق من اتصال الإنترنت وأعد المحاولة.' };
+      }
+      return { suggestRedirect: !embedded, message: `تعذر إكمال الربط بـ Google Drive${err?.message ? ' (' + err.message + ')' : ''}.` };
+    }
+
+    async function driveFetch(url, token, init = {}) {
+      const headers = new Headers(init.headers);
+      headers.set('Authorization', `Bearer ${token}`);
+      const res = await fetch(url, { ...init, headers });
+      if (res.status === 401) {
+        const e = new Error('انتهت صلاحية جلسة Google Drive. يرجى تسجيل الدخول مجدداً.');
+        e.isAuth = true;
+        throw e;
+      }
+      if (!res.ok) {
+        let d = '';
+        try { d = (await res.json())?.error?.message || ''; } catch { /* ignore */ }
+        throw new Error(`فشل الاتصال بـ Google Drive [${res.status}]${d ? ' (' + d + ')' : ''}`);
+      }
+      return res;
+    }
+    async function ensureDriveFolder(token) {
+      if (driveFolderId) return driveFolderId;
+      const q = encodeURIComponent(`name = '${DRIVE_FOLDER_NAME.replace(/'/g, "\\'")}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+      const res = await driveFetch(`${DRIVE_FILES_API}?q=${q}&fields=files(id,name)&pageSize=5`, token);
+      const data = await res.json();
+      if (Array.isArray(data.files) && data.files.length) { driveFolderId = data.files[0].id; return driveFolderId; }
+      const cr = await driveFetch(`${DRIVE_FILES_API}?fields=id,name`, token, {
+        method: 'POST', headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+        body: JSON.stringify({ name: DRIVE_FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' }),
+      });
+      driveFolderId = (await cr.json()).id;
+      return driveFolderId;
+    }
+    async function listDriveFiles(token) {
+      const q = encodeURIComponent(`name contains '${DRIVE_SEARCH_PREFIX}' and mimeType = 'application/json' and trashed = false`);
+      const res = await driveFetch(`${DRIVE_FILES_API}?q=${q}&fields=${encodeURIComponent('files(id,name,modifiedTime,size)')}&orderBy=${encodeURIComponent('modifiedTime desc')}&pageSize=50`, token);
+      const data = await res.json();
+      return Array.isArray(data.files) ? data.files : [];
+    }
+    async function uploadDriveFile(token, payloadJson, fileIdToUpdate = null) {
+      const name = driveFileName();
+      const meta = fileIdToUpdate ? { name, mimeType: 'application/json' } : { name, mimeType: 'application/json', parents: [await ensureDriveFolder(token)], description: 'Ciment 2027 Backup JSON' };
+      const b = `ciment_${Date.now().toString(36)}`;
+      const body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${payloadJson}\r\n--${b}--`;
+      const url = fileIdToUpdate
+        ? `${DRIVE_UPLOAD_API}/${encodeURIComponent(fileIdToUpdate)}?uploadType=multipart&fields=id,name,modifiedTime,size`
+        : `${DRIVE_UPLOAD_API}?uploadType=multipart&fields=id,name,modifiedTime,size`;
+      const res = await driveFetch(url, token, { method: fileIdToUpdate ? 'PATCH' : 'POST', headers: { 'Content-Type': `multipart/related; boundary=${b}` }, body });
+      return await res.json();
+    }
+    async function downloadDriveFile(token, id) {
+      const res = await driveFetch(`${DRIVE_FILES_API}/${encodeURIComponent(id)}?alt=media`, token);
+      return await res.text();
+    }
+    async function deleteDriveFile(token, id) {
+      await driveFetch(`${DRIVE_FILES_API}/${encodeURIComponent(id)}`, token, { method: 'DELETE' });
+    }
+
+    /* =================== EXPORTS (EXCEL .XLS, PRINT, JSON) =================== */
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+    function buildMonthHtmlTable(st, year, month) {
+      const s = calcMonth(st, year, month);
+      const rows = s.rows.map((r) => `
+        <tr style="${r.isFriday ? 'background:#fff1f2' : r.isSaturday ? 'background:#ecfdf5' : ''}">
+          <td>${r.day}</td><td>${esc(r.dayNameAr)}</td><td>${esc(r.entry.in || '-')}</td><td>${esc(r.entry.out || '-')}</td>
+          <td>${r.hours.h100 > 0 ? fmtHrs(r.hours.h100) : '-'}</td><td>${r.hours.h125 > 0 ? fmtHrs(r.hours.h125) : '-'}</td>
+          <td>${r.hours.h150 > 0 ? fmtHrs(r.hours.h150) : '-'}</td><td>${r.hours.manual150 > 0 ? fmtHrs(r.hours.manual150) : '-'}</td>
+          <td>${r.hours.khofesh > 0 ? fmtHrs(r.hours.khofesh) : '-'}</td>
+        </tr>`).join('');
+      return `
+        <h2>كشف راتب ${MONTHS_AR[month]} ${year} — Ciment 2027 (${APP_VERSION})</h2>
+        <p>${st.workerName ? 'العامل: ' + esc(st.workerName) + ' | ' : ''}أيام الدوام: ${s.workDaysCount} | الإجمالي: ${fmtMoney(s.grossSalary)} | التوفير: ${fmtMoney(s.savingsEnabled ? s.savings : 0)} | الضريبة: ${fmtMoney(s.totalTax)} | الصافي: ${fmtMoney(s.netSalary)}</p>
+        <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;text-align:center;width:100%">
+          <tr style="background:#0f766e;color:#fff"><th>اليوم</th><th>الاسم</th><th>دخول</th><th>خروج</th><th>100%</th><th>125%</th><th>150%</th><th>إضافي</th><th>خوفش</th></tr>
+          ${rows}
+          <tr style="background:#fffbeb"><td colspan="4">فرق الختم (تسوية شهرية)</td><td>${fmtHrs(s.s100)}</td><td>${fmtHrs(s.s125)}</td><td>${fmtHrs(s.s150)}</td><td>-</td><td>-</td></tr>
+          <tr style="background:#fffbeb"><td colspan="4">إضافي شهري 150%</td><td>-</td><td>-</td><td>${fmtHrs(s.m150)}</td><td>${fmtHrs(s.m150)}</td><td>-</td></tr>
+          <tr style="background:#fffbeb"><td colspan="4">ساعات خوفش شهرية</td><td>-</td><td>-</td><td>-</td><td>-</td><td>${fmtHrs(s.mKh)}</td></tr>
+          <tr style="background:#0f766e;color:#fff;font-weight:bold"><td colspan="4">TOTAL (100% + خوفش)</td><td>${fmtHrs(s.totalH100WithKh)}</td><td>${fmtHrs(s.totalH125)}</td><td>${fmtHrs(s.totalH150)}</td><td>${fmtHrs(s.sumDailyM150 + s.m150)}</td><td>${fmtHrs(s.totalKh)}</td></tr>
+        </table>`;
+    }
+    function exportMonthXls(st) {
+      const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"></head><body>${buildMonthHtmlTable(st, st.year, st.month)}</body></html>`;
+      const name = `Ciment_${st.year}_${String(st.month + 1).padStart(2, '0')}.xls`;
+      downloadBlob(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' }), name);
+      return name;
+    }
+    function exportAnnualXls(st) {
+      const ann = calcAnnual(st, st.year);
+      const sumRows = ann.months.map(({ name, s }) => `
+        <tr><td>${name}</td><td>${s.workDaysCount}</td><td>${fmtHrs(s.totalWorkedHours)}</td><td>${fmtMoney(s.grossSalary)}</td><td>${fmtMoney(s.savingsEnabled ? s.savings : 0)}</td><td>${fmtMoney(s.totalTax)}</td><td>${fmtMoney(s.netSalary)}</td></tr>`).join('');
+      const sheets = ann.months.filter((x) => x.s.hasData).map((x) => `<hr/>${buildMonthHtmlTable(st, st.year, x.m)}`).join('');
+      const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"></head><body>
+        <h1>الملخص السنوي ${st.year} — Ciment 2027 (${APP_VERSION})</h1>
+        <p>${st.workerName ? 'العامل: ' + esc(st.workerName) + ' | ' : ''}الأشهر المسجلة: ${ann.active} | صافي السنة: ${fmtMoney(ann.totalNet)}</p>
+        <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;text-align:center;width:100%">
+          <tr style="background:#0f766e;color:#fff"><th>الشهر</th><th>الأيام</th><th>الساعات</th><th>الإجمالي</th><th>التوفير</th><th>الضريبة</th><th>الصافي</th></tr>
+          ${sumRows}
+          <tr style="background:#0f766e;color:#fff;font-weight:bold"><td>المجموع</td><td>${ann.totalDays}</td><td>${fmtHrs(ann.totalHours)}</td><td>${fmtMoney(ann.totalGross)}</td><td>${fmtMoney(ann.totalSavings)}</td><td>${fmtMoney(ann.totalTax)}</td><td>${fmtMoney(ann.totalNet)}</td></tr>
+        </table>${sheets}</body></html>`;
+      const name = `Ciment_Annual_${st.year}.xls`;
+      downloadBlob(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' }), name);
+      return name;
+    }
+    function printCurrentPayslip(st) {
+      const s = calcMonth(st, st.year, st.month);
+      const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>كشف راتب ${MONTHS_AR[st.month]} ${st.year}</title>
+        <style>@page{size:A4 portrait;margin:10mm}body{font-family:system-ui,Tahoma,Arial,sans-serif;color:#000;font-size:11px;margin:0}h2{margin:0 0 6px;color:#0f766e}table{width:100%;border-collapse:collapse;text-align:center;font-size:10px}th,td{border:1px solid #94a3b8;padding:3px 2px}.summary{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc}</style></head>
+        <body>
+          ${buildMonthHtmlTable(st, st.year, st.month)}
+          <div class="summary">
+            <div><strong>100% + خوفش:</strong> ${fmtMoney(s.pay100WithKh)}</div>
+            <div><strong>125%:</strong> ${fmtMoney(s.pay125)}</div>
+            <div><strong>150%:</strong> ${fmtMoney(s.pay150)}</div>
+            <div><strong>بدل الحليب:</strong> ${fmtMoney(s.milkAllowance)}</div>
+            ${s.moneyExtra !== 0 ? `<div><strong>إضافي مالي:</strong> ${fmtMoney(s.moneyExtra)}</div>` : ''}
+            <div><strong>الإجمالي:</strong> ${fmtMoney(s.grossSalary)}</div>
+            <div><strong>التوفير:</strong> ${fmtMoney(s.savingsEnabled ? s.savings : 0)}</div>
+            <div><strong>الضريبة:</strong> ${fmtMoney(s.totalTax)}</div>
+            <div><strong>الصافي المستحق:</strong> ${fmtMoney(s.netSalary)}</div>
+          </div>
+        </body></html>`;
+      try {
+        const ifr = document.createElement('iframe');
+        ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+        document.body.appendChild(ifr);
+        ifr.contentDocument.open();
+        ifr.contentDocument.write(html);
+        ifr.contentDocument.close();
+        setTimeout(() => {
+          try { ifr.contentWindow.focus(); ifr.contentWindow.print(); }
+          catch { window.print(); }
+          setTimeout(() => ifr.remove(), 2000);
+        }, 250);
+      } catch {
+        window.print();
+      }
+    }
+
+    /* =================== APP STATE =================== */
+    const app = {
+      state: loadLocalState() || defaultState(),
+      tab: 'home',
+      filterRecorded: false,
+      restoreMode: 'merge',
+      darkMode: readLS(DARK_MODE_KEY, '0') === '1',
+      lastBackupAt: Number(readLS(LAST_BACKUP_KEY, '0')) || 0,
+      backupDismissedAt: Number(readLS(BACKUP_DISMISSED_KEY, '0')) || 0,
+      driveRetention: [0, 5, 10].includes(Number(readLS(DRIVE_RETENTION_KEY, '10'))) ? Number(readLS(DRIVE_RETENTION_KEY, '10')) : 10,
+      lastCloudMeta: (() => { try { const r = readLS(LAST_CLOUD_BACKUP_KEY); return r ? JSON.parse(r) : null; } catch { return null; } })(),
+      pinEnabled: Boolean(readLS(PIN_HASH_KEY) && readLS(PIN_SALT_KEY)),
+      pinLocked: Boolean(readLS(PIN_HASH_KEY) && readLS(PIN_SALT_KEY)),
+      pinErr: '',
+      storagePersisted: null,
+      hasRollingSnap: false,
+      toast: null,
+      toastTimer: null,
+      modal: null, // { type: 'picker'|'day'|'confirm'|'pin'|'drive', ... }
+      drive: {
+        user: null, token: null, signingIn: false, authNotice: null,
+        files: [], loading: false, listError: null, busy: null,
+        status: null, restoreMode: 'merge', confirm: null,
+      },
+    };
+
+    if (app.darkMode) document.documentElement.classList.add('dark');
+
+    function notify(msg, isErr = false) {
+      app.toast = { msg, isErr };
+      clearTimeout(app.toastTimer);
+      app.toastTimer = setTimeout(() => { app.toast = null; render(); }, 3400);
+      render();
+    }
+    function commitState(next) {
+      app.state = next;
+      persistState(next);
+      render();
+    }
+    function updateMonth(fn) {
+      const k = monthKey(app.state.year, app.state.month);
+      const cur = app.state.monthsData[k] ? JSON.parse(JSON.stringify(app.state.monthsData[k])) : emptyMonth();
+      const updated = fn(cur);
+      commitState({ ...app.state, monthsData: { ...app.state.monthsData, [k]: updated } });
+    }
+    function updateExtras(patch) {
+      const md = peekMonth(app.state, app.state.year, app.state.month);
+      if (md.locked) return notify('الشهر مقفل — افتح القفل أولاً للتعديل.', true);
+      updateMonth((m) => ({ ...m, extras: sanitizeExtras({ ...m.extras, ...patch }) }));
+    }
+    function openConfirm(title, message, onConfirm, danger = false, okLabel = 'تأكيد') {
+      app.modal = { type: 'confirm', title, message, onConfirm, danger, okLabel };
+      render();
+    }
+
+    /* =================== DRIVE ACTIONS =================== */
+    async function openDriveModal() {
+      app.modal = { type: 'drive' };
+      app.drive.confirm = null;
+      app.drive.status = null;
+      render();
+      if (app.drive.token) await refreshDriveFiles();
+    }
+    async function refreshDriveFiles() {
+      if (!app.drive.token) return;
+      app.drive.loading = true; app.drive.listError = null; render();
+      try {
+        app.drive.files = await listDriveFiles(app.drive.token);
+      } catch (err) {
+        if (err.isAuth) { app.drive.token = null; app.drive.authNotice = { message: err.message }; }
+        else app.drive.listError = err.message || 'تعذر جلب قائمة النسخ الاحتياطية.';
+      } finally {
+        app.drive.loading = false; render();
+      }
+    }
+    async function driveSignIn(redirect = false) {
+      if (app.drive.signingIn) return;
+      app.drive.signingIn = true; app.drive.authNotice = null; app.drive.status = null; render();
+      try {
+        const { auth, provider, authMod } = await ensureFirebase();
+        if (redirect) {
+          try { sessionStorage.setItem(DRIVE_REDIRECT_FLAG, '1'); } catch { /* ignore */ }
+          await authMod.signInWithRedirect(auth, provider);
+          return;
+        }
+        const result = await authMod.signInWithPopup(auth, provider);
+        const cred = authMod.GoogleAuthProvider.credentialFromResult(result);
+        if (!cred?.accessToken) throw new Error('تعذر الحصول على تصريح الوصول إلى Google Drive.');
+        app.drive.user = result.user;
+        app.drive.token = cred.accessToken;
+        driveFolderId = null;
+        app.drive.signingIn = false;
+        render();
+        await refreshDriveFiles();
+      } catch (err) {
+        try { sessionStorage.removeItem(DRIVE_REDIRECT_FLAG); } catch { /* ignore */ }
+        app.drive.authNotice = friendlyAuthError(err);
+        app.drive.signingIn = false;
+        render();
+      }
+    }
+    async function driveSignOut() {
+      app.drive.user = null; app.drive.token = null; app.drive.files = []; app.drive.confirm = null; driveFolderId = null;
+      try { if (fbAuth) await fbAuth.signOut(); } catch { /* ignore */ }
+      render();
+    }
+    function recordCloudSaved(file) {
+      const meta = { savedAt: Date.now(), fileName: file.name, fileId: file.id };
+      app.lastCloudMeta = meta;
+      app.lastBackupAt = meta.savedAt;
+      writeLS(LAST_CLOUD_BACKUP_KEY, JSON.stringify(meta));
+      writeLS(LAST_BACKUP_KEY, String(meta.savedAt));
+    }
+    async function driveUploadNew() {
+      if (!app.drive.token || app.drive.busy) return;
+      app.drive.busy = 'upload'; app.drive.status = null; render();
+      try {
+        const file = await uploadDriveFile(app.drive.token, buildBackupPayload(app.state), null);
+        recordCloudSaved(file);
+        app.drive.status = { ok: true, text: `تم حفظ نسخة جديدة في مجلد ${DRIVE_FOLDER_NAME}: ${file.name}` };
+        await refreshDriveFiles();
+      } catch (err) {
+        if (err.isAuth) { app.drive.token = null; app.drive.authNotice = { message: err.message }; }
+        else app.drive.status = { ok: false, text: err.message || 'تعذر رفع النسخة إلى Google Drive.' };
+      } finally { app.drive.busy = null; render(); }
+    }
+    async function driveOverwrite(file) {
+      if (!app.drive.token || app.drive.busy) return;
+      app.drive.busy = 'overwrite'; app.drive.confirm = null; app.drive.status = null; render();
+      try {
+        const updated = await uploadDriveFile(app.drive.token, buildBackupPayload(app.state), file.id);
+        recordCloudSaved(updated);
+        app.drive.status = { ok: true, text: `تم تحديث النسخة الاحتياطية: ${updated.name}` };
+        await refreshDriveFiles();
+      } catch (err) {
+        if (err.isAuth) { app.drive.token = null; app.drive.authNotice = { message: err.message }; }
+        else app.drive.status = { ok: false, text: err.message || 'تعذر تحديث النسخة على Google Drive.' };
+      } finally { app.drive.busy = null; render(); }
+    }
+    async function drivePrepareRestore(fileId) {
+      if (!app.drive.token || app.drive.busy) return;
+      const file = app.drive.files.find((f) => f.id === fileId);
+      if (!file) return;
+      app.drive.busy = `prev:${fileId}`; app.drive.status = null; render();
+      try {
+        const raw = await downloadDriveFile(app.drive.token, file.id);
+        const preview = inspectBackup(raw);
+        app.drive.confirm = { kind: 'restore', file, raw, preview, mode: app.drive.restoreMode };
+      } catch (err) {
+        if (err.isAuth) { app.drive.token = null; app.drive.authNotice = { message: err.message }; }
+        else app.drive.status = { ok: false, text: err.message || 'تعذر قراءة محتوى النسخة للمعاينة.' };
+      } finally { app.drive.busy = null; render(); }
+    }
+    async function driveConfirmRestore() {
+      const c = app.drive.confirm;
+      if (!c || c.kind !== 'restore') return;
+      try {
+        await idbSaveRolling(app.state, 'before-drive-restore');
+        app.hasRollingSnap = true;
+        commitState(applyBackup(app.state, c.raw, c.mode));
+        app.drive.confirm = null;
+        app.drive.status = { ok: true, text: 'تمت استعادة النسخة الاحتياطية من Google Drive بنجاح.' };
+        notify('تمت استعادة البيانات من Google Drive');
+      } catch {
+        app.drive.status = { ok: false, text: 'ملف النسخة غير صالح أو تعذرت استعادته.' };
+        render();
+      }
+    }
+    async function driveConfirmDelete() {
+      const c = app.drive.confirm;
+      if (!c || c.kind !== 'delete' || !app.drive.token) return;
+      app.drive.busy = 'delete'; app.drive.confirm = null; app.drive.status = null; render();
+      try {
+        await deleteDriveFile(app.drive.token, c.file.id);
+        app.drive.status = { ok: true, text: `تم حذف النسخة "${c.file.name}" من Google Drive.` };
+        await refreshDriveFiles();
+      } catch (err) {
+        if (err.isAuth) { app.drive.token = null; app.drive.authNotice = { message: err.message }; }
+        else app.drive.status = { ok: false, text: err.message || 'تعذر حذف النسخة.' };
+      } finally { app.drive.busy = null; render(); }
+    }
+    async function driveConfirmPrune() {
+      const c = app.drive.confirm;
+      if (!c || c.kind !== 'prune' || !app.drive.token) return;
+      app.drive.busy = 'prune'; app.drive.confirm = null; app.drive.status = null; render();
+      try {
+        for (const f of c.files) await deleteDriveFile(app.drive.token, f.id);
+        app.drive.status = { ok: true, text: `تم حذف ${c.files.length} نسخة قديمة من Google Drive.` };
+        await refreshDriveFiles();
+      } catch (err) {
+        if (err.isAuth) { app.drive.token = null; app.drive.authNotice = { message: err.message }; }
+        else app.drive.status = { ok: false, text: err.message || 'تعذر تنظيف النسخ القديمة.' };
+      } finally { app.drive.busy = null; render(); }
+    }
+
+    /* =================== VIEW RENDERERS =================== */
+    function renderHome() {
+      const st = app.state;
+      const s = calcMonth(st, st.year, st.month);
+      const pY = st.month === 0 ? st.year - 1 : st.year;
+      const pM = st.month === 0 ? 11 : st.month - 1;
+      const ps = calcMonth(st, pY, pM);
+      const diff = ps.hasData ? s.netSalary - ps.netSalary : null;
+      const showBanner = (Date.now() - Math.max(app.lastBackupAt, app.backupDismissedAt)) > 7 * 86400000;
+
+      return `<div class="space">
+        <button type="button" class="card card-click" data-act="nav" data-tab="settings">
+          <div style="min-width:0">
+            <div class="xxs bold muted">العامل المسجّل</div>
+            <div class="ebold" style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(st.workerName || 'اضغط لإضافة اسم العامل من الإعدادات')}</div>
+          </div>
+          <div style="width:36px;height:36px;border-radius:11px;background:var(--teal-bg);color:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0">${ico('user', 18)}</div>
+        </button>
+
+        ${showBanner ? `<div class="banner">
+          <div class="ebold">${app.lastBackupAt ? 'تذكير: مرّ أكثر من 7 أيام على آخر نسخة احتياطية.' : 'تذكير: لم تقم بحفظ نسخة احتياطية من سجلاتك بعد.'}</div>
+          <div class="xs" style="margin-top:4px;opacity:.9">احفظ نسخة على Google Drive أو شاركها للاحتفاظ بسجلاتك بأمان.</div>
+          <div class="flex wrap" style="margin-top:10px">
+            <button type="button" class="btn btn-primary btn-sm" data-act="open-drive">${ico('cloud', 14)} Google Drive</button>
+            <button type="button" class="btn btn-outline btn-sm" data-act="share-json">${ico('share', 14)} مشاركة نسخة</button>
+            <button type="button" class="btn btn-sm" style="margin-inline-start:auto" data-act="dismiss-backup">${ico('check', 14)} تم</button>
+          </div>
+        </div>` : ''}
+
+        <div class="hero">
+          <div class="row" style="align-items:flex-start">
+            <div>
+              <div class="xs bold" style="opacity:.88">الراتب الصافي المتوقع — ${MONTHS_AR[st.month]} ${st.year}</div>
+              <div class="hero-amt ltr">${fmtMoney(s.netSalary)}</div>
+            </div>
+            <div class="hero-badge">
+              <div class="xxs bold" style="opacity:.85">أيام الدوام</div>
+              <div class="ebold" style="font-size:15px">${s.workDaysCount}</div>
+            </div>
+          </div>
+          <div class="hero-foot">
+            <div class="hero-stats">
+              <span><span style="opacity:.82">الإجمالي:</span> <strong class="ltr">${fmtMoney(s.grossSalary)}</strong></span>
+              <span><span style="opacity:.82">التوفير:</span> <strong class="ltr" style="color:#fde68a">${fmtMoney(s.savingsEnabled ? s.savings : 0)}</strong></span>
+              <span><span style="opacity:.82">الضريبة:</span> <strong class="ltr" style="color:#fecdd3">${fmtMoney(s.totalTax)}</strong></span>
+            </div>
+            ${diff !== null ? `<span class="diff-pill ${diff >= 0 ? 'diff-up' : 'diff-dn'}">${diff >= 0 ? '+' : ''}${fmtMoney(diff)} عن ${MONTHS_AR[pM]}</span>` : ''}
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <button type="button" class="quick-btn primary" data-act="quick-today">${ico('calCheck', 20)}<span>تسجيل اليوم</span></button>
+          <button type="button" class="quick-btn" data-act="nav" data-tab="days">${ico('calendar', 20)}<span>كل الأيام</span></button>
+          <button type="button" class="quick-btn" data-act="nav" data-tab="annual">${ico('chart', 20)}<span>الكشف السنوي</span></button>
+        </div>
+
+        <div class="card">
+          <div class="row" style="margin-bottom:10px">
+            <h3 class="card-title" style="margin:0">ملخص ساعات الشهر</h3>
+            <span class="xs bold" style="color:var(--teal)">الإجمالي: ${fmtHrs(s.totalWorkedHours)} س</span>
+          </div>
+          <div class="grid-3">
+            <div class="stat-box"><div class="xxs bold muted">ساعات 100%</div><div class="stat-val ltr">${fmtHrs(s.totalH100)}</div></div>
+            <div class="stat-box stat-emerald"><div class="xxs bold">ساعات 125%</div><div class="stat-val ltr">${fmtHrs(s.totalH125)}</div></div>
+            <div class="stat-box stat-rose"><div class="xxs bold">ساعات 150%</div><div class="stat-val ltr">${fmtHrs(s.totalH150)}</div></div>
+            <div class="stat-box stat-amber"><div class="xxs bold">إضافي 150%</div><div class="stat-val ltr">${fmtHrs(s.sumDailyM150 + s.m150)}</div></div>
+            <div class="stat-box stat-teal"><div class="xxs bold">خوفش</div><div class="stat-val ltr">${fmtHrs(s.totalKh)}</div></div>
+            <div class="stat-box"><div class="xxs bold muted">بدل الحليب</div><div class="stat-val ltr">${fmtMoney(s.milkAllowance)}</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center">
+          <div class="xxs bold muted">تصميم وتطوير</div>
+          <div class="ebold" style="font-size:14px;margin-top:2px">${DEVELOPER_NAME}</div>
+          <div class="flex" style="justify-content:center;margin-top:10px">
+            <a class="btn btn-emerald-soft btn-sm" href="${DEVELOPER_WHATSAPP}" target="_blank" rel="noopener noreferrer">${ico('ext', 13)} WhatsApp</a>
+            <a class="btn btn-blue-soft btn-sm" href="${DEVELOPER_FACEBOOK}" target="_blank" rel="noopener noreferrer">${ico('ext', 13)} Facebook</a>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderDays() {
+      const st = app.state;
+      const s = calcMonth(st, st.year, st.month);
+      const ex = peekMonth(st, st.year, st.month).extras;
+      const now = new Date();
+      const todayNum = (now.getFullYear() === st.year && now.getMonth() === st.month) ? now.getDate() : -1;
+      const rows = app.filterRecorded ? s.rows.filter((r) => r.hasAnyData) : s.rows;
+      let seq = 0;
+
+      const listHtml = rows.length ? rows.map((r) => {
+        if (r.hours.worked) seq++;
+        const isToday = r.day === todayNum;
+        const cls = `day-row ${r.isFriday ? 'fri' : r.isSaturday ? 'sat' : ''} ${isToday ? 'today' : ''}`;
+        const sub = (r.entry.in || r.entry.out) ? `${r.entry.in || '--:--'} ← ${r.entry.out || '--:--'}` : r.hasAnyData ? 'إدخال إضافي فقط' : 'اضغط لتسجيل الدوام';
+        return `<button type="button" class="${cls}" ${isToday ? 'id="today-row"' : ''} data-act="edit-day" data-day="${r.day}">
+          <div class="flex" style="min-width:0">
+            <div class="day-num">${r.day}</div>
+            <div style="min-width:0">
+              <div class="flex" style="gap:5px">
+                <span class="xs ebold">${r.dayNameAr}</span>
+                ${r.hours.worked ? `<span class="xxs ebold" style="color:var(--teal);background:var(--teal-bg);padding:1px 5px;border-radius:6px">#${seq}</span>` : ''}
+              </div>
+              <div class="xxs bold muted">${esc(sub)}</div>
+            </div>
+          </div>
+          <div class="flex ltr" style="gap:4px;flex-shrink:0">
+            ${r.hours.h100 > 0 ? `<span class="chip">${fmtHrsCompact(r.hours.h100)}</span>` : ''}
+            ${r.hours.h125 > 0 ? `<span class="chip chip-125">${fmtHrsCompact(r.hours.h125)}</span>` : ''}
+            ${r.hours.h150 > 0 ? `<span class="chip chip-150">${fmtHrsCompact(r.hours.h150)}</span>` : ''}
+            ${r.hours.khofesh > 0 ? `<span class="chip chip-kh">خ:${fmtHrsCompact(r.hours.khofesh)}</span>` : ''}
+          </div>
+        </button>`;
+      }).join('') : `<div class="card muted xs bold" style="text-align:center;border-style:dashed;padding:28px 14px">لا توجد أيام مسجلة في هذا الشهر بعد.</div>`;
+
+      return `<div class="space">
+        ${s.locked ? `<div class="banner row"><div class="flex">${ico('lock', 16)}<span class="ebold">هذا الشهر مقفل لحماية السجلات من التعديل</span></div><button type="button" class="btn btn-amber btn-sm" data-act="toggle-lock">فتح</button></div>` : ''}
+        <div class="row wrap">
+          <div class="seg">
+            <button type="button" class="${!app.filterRecorded ? 'active' : ''}" data-act="filter-days" data-val="0">كل الأيام (${s.dim})</button>
+            <button type="button" class="${app.filterRecorded ? 'active' : ''}" data-act="filter-days" data-val="1">المسجلة (${s.workDaysCount})</button>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" data-act="jump-today">${ico('calCheck', 14)} الانتقال إلى اليوم</button>
+        </div>
+        <div class="flex wrap xxs bold muted" style="padding:0 4px">
+          <span>🔴 الجمعة (150%)</span><span>🟢 السبت (125%)</span><span>🟦 إطار أخضر: اليوم</span>
+        </div>
+        <div class="space" style="margin-top:8px">${listHtml}</div>
+
+        <div class="card">
+          <h3 class="card-title">تعديلات وإضافات الشهر</h3>
+          <div class="grid-3">
+            <div><label class="fld-lbl">إضافي 150%</label><input class="inp ltr" type="text" inputmode="decimal" ${s.locked ? 'disabled' : ''} data-extra="manual150" value="${ex.manual150 || ''}" placeholder="0" /></div>
+            <div><label class="fld-lbl">خوفش شهري (س)</label><input class="inp ltr" type="text" inputmode="decimal" ${s.locked ? 'disabled' : ''} data-extra="khofesh" value="${ex.khofesh || ''}" placeholder="0" /></div>
+            <div><label class="fld-lbl">فرق ختم 100%</label><input class="inp ltr" type="text" inputmode="decimal" ${s.locked ? 'disabled' : ''} data-extra="stamp100" value="${ex.stamp100 || ''}" placeholder="0" /></div>
+            <div><label class="fld-lbl">فرق ختم 125%</label><input class="inp ltr" type="text" inputmode="decimal" ${s.locked ? 'disabled' : ''} data-extra="stamp125" value="${ex.stamp125 || ''}" placeholder="0" /></div>
+            <div><label class="fld-lbl">فرق ختم 150%</label><input class="inp ltr" type="text" inputmode="decimal" ${s.locked ? 'disabled' : ''} data-extra="stamp150" value="${ex.stamp150 || ''}" placeholder="0" /></div>
+          </div>
+        </div>
+
+        <div class="card row">
+          <div>
+            <div class="xs ebold">${s.locked ? 'الشهر مقفل حالياً' : 'قفل الشهر لمنع التعديل'}</div>
+            <div class="xxs muted">يحمي أيام وإضافات الشهر بعد اعتماد كشف الراتب.</div>
+          </div>
+          <button type="button" class="btn btn-sm ${s.locked ? 'btn-amber' : 'btn-outline'}" data-act="toggle-lock">${ico(s.locked ? 'unlock' : 'lock', 14)} ${s.locked ? 'فتح القفل' : 'قفل الشهر'}</button>
+        </div>
+      </div>`;
+    }
+
+    function renderPayslip() {
+      const st = app.state;
+      const s = calcMonth(st, st.year, st.month);
+      const ex = peekMonth(st, st.year, st.month).extras;
+      const rows = s.rows.map((r) => `
+        <tr class="${r.isFriday ? 'fri' : r.isSaturday ? 'sat' : r.day % 2 === 0 ? 'alt' : ''}">
+          <td class="ebold">${r.day}</td>
+          <td class="bold">${r.dayNameAr}</td>
+          <td class="ltr">${r.entry.in || '-'}</td>
+          <td class="ltr">${r.entry.out || '-'}</td>
+          <td class="ltr bold">${r.hours.h100 > 0 ? fmtHrs(r.hours.h100) : '-'}</td>
+          <td class="ltr bold" style="color:var(--emerald)">${r.hours.h125 > 0 ? fmtHrs(r.hours.h125) : '-'}</td>
+          <td class="ltr bold" style="color:var(--rose)">${r.hours.h150 > 0 ? fmtHrs(r.hours.h150) : '-'}</td>
+          <td class="ltr bold" style="color:var(--amber)">${r.hours.manual150 > 0 ? fmtHrs(r.hours.manual150) : '-'}</td>
+          <td class="ltr bold" style="color:var(--teal)">${r.hours.khofesh > 0 ? fmtHrs(r.hours.khofesh) : '-'}</td>
+        </tr>`).join('');
+
+      return `<div class="space">
+        <div class="print-only" style="text-align:center;border-bottom:2px solid #0f766e;padding-bottom:6px">
+          <h2 style="margin:0;font-size:16px">كشف راتب ${MONTHS_AR[st.month]} ${st.year} — Ciment 2027 (${APP_VERSION})</h2>
+          <div style="font-size:11px">${st.workerName ? 'العامل: ' + esc(st.workerName) + ' • ' : ''}أيام الدوام: ${s.workDaysCount} يوم</div>
+        </div>
+
+        ${s.locked ? `<div class="banner no-print flex">${ico('lock', 16)}<span class="ebold">الشهر مقفل — يمكنك التصدير والطباعة، أو فتح القفل للتعديل.</span></div>` : ''}
+
+        <div class="grid-2 no-print">
+          <button type="button" class="btn btn-emerald" data-act="export-month-xls">${ico('excel', 16)} تصدير Excel</button>
+          <button type="button" class="btn btn-outline" data-act="print-slip">${ico('printer', 16)} طباعة / حفظ PDF</button>
+        </div>
+
+        <div class="card space">
+          <div class="row">
+            <h3 class="card-title" style="margin:0">ملخص راتب ${MONTHS_AR[st.month]} ${st.year}</h3>
+            <span class="xxs ebold" style="background:var(--teal-bg);color:var(--teal);padding:3px 8px;border-radius:8px">${s.workDaysCount} يوم دوام</span>
+          </div>
+
+          <div class="grid-2 no-print">
+            <div><label class="fld-lbl">إضافي 150% (ساعات)</label><input class="inp ltr" type="text" inputmode="decimal" ${s.locked ? 'disabled' : ''} data-extra="manual150" value="${ex.manual150 || ''}" placeholder="0" /></div>
+            <div><label class="fld-lbl">إضافي مالي / مكافأة</label><input class="inp ltr" type="text" inputmode="decimal" ${s.locked ? 'disabled' : ''} data-extra="moneyExtra" value="${ex.moneyExtra || ''}" placeholder="0" /></div>
+          </div>
+
+          <div class="items-list">
+            <div class="item-row"><span>ساعات 100% + خوفش (${fmtHrs(s.totalH100WithKh)} × ${fmtMoney(s.rate100)})</span><strong class="ltr">${fmtMoney(s.pay100WithKh)}</strong></div>
+            <div class="item-row"><span>ساعات 125% (${fmtHrs(s.totalH125)} × ${fmtMoney(s.rate125)})</span><strong class="ltr">${fmtMoney(s.pay125)}</strong></div>
+            <div class="item-row"><span>ساعات 150% (${fmtHrs(s.totalH150)} × ${fmtMoney(s.rate150)})</span><strong class="ltr">${fmtMoney(s.pay150)}</strong></div>
+            <div class="item-row">
+              <div><div>بدل الحليب (${s.workDaysCount} × ${fmtMoney(st.settings.dailyAllowance)})</div>${!s.savingsEnabled ? `<div class="xxs bold" style="color:var(--amber)">متوقف تلقائياً لأن صندوق التوفير موقوف</div>` : ''}</div>
+              <strong class="ltr">${fmtMoney(s.milkAllowance)}</strong>
+            </div>
+            ${s.moneyExtra !== 0 ? `<div class="item-row"><span>إضافي مالي / مكافأة</span><strong class="ltr" style="color:var(--emerald)">${fmtMoney(s.moneyExtra)}</strong></div>` : ''}
+            <div class="item-row ebold"><span>إجمالي الراتب قبل الخصومات</span><strong class="ltr">${fmtMoney(s.grossSalary)}</strong></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="stat-box stat-amber row">
+              <div>
+                <div class="xs ebold">صندوق التوفير (${st.settings.savingsPct}%)</div>
+                <div class="xs bold ltr">-${fmtMoney(s.savings)}</div>
+              </div>
+              <label class="no-print flex xxs ebold" style="gap:4px;cursor:pointer">
+                <input type="checkbox" ${s.locked ? 'disabled' : ''} data-toggle="savingsEnabled" ${ex.savingsEnabled ? 'checked' : ''} style="accent-color:var(--teal);width:16px;height:16px" />تفعيل
+              </label>
+            </div>
+            <div class="stat-box stat-rose">
+              <div class="row">
+                <div>
+                  <div class="xs ebold">${ex.manualTaxEnabled ? 'الضريبة (يدوية)' : 'الضريبة التصاعدية'}</div>
+                  <div class="xs bold ltr">-${fmtMoney(s.totalTax)}</div>
+                </div>
+                <label class="no-print flex xxs ebold" style="gap:4px;cursor:pointer">
+                  <input type="checkbox" ${s.locked ? 'disabled' : ''} data-toggle="manualTaxEnabled" ${ex.manualTaxEnabled ? 'checked' : ''} style="accent-color:var(--rose);width:16px;height:16px" />يدوي
+                </label>
+              </div>
+              ${ex.manualTaxEnabled
+                ? `<input class="inp ltr no-print" style="margin-top:6px;padding:6px 8px" type="text" inputmode="decimal" ${s.locked ? 'disabled' : ''} data-extra="manualTaxValue" value="${ex.manualTaxValue || ''}" placeholder="أدخل مبلغ الضريبة" />`
+                : `<div class="xxs bold" style="margin-top:5px;opacity:.85">8%: ${fmtMoney(s.taxBreakdown.tax1)} • 12%: ${fmtMoney(s.taxBreakdown.tax2)} • 16%: ${fmtMoney(s.taxBreakdown.tax3)}</div>`}
+            </div>
+          </div>
+
+          <div class="net-box">
+            <span class="ebold" style="font-size:13px">صافي الراتب المستحق</span>
+            <strong class="ltr" style="font-size:22px">${fmtMoney(s.netSalary)}</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="slip-tbl">
+            <thead><tr><th>اليوم</th><th>الاسم</th><th>دخول</th><th>خروج</th><th>100%</th><th>125%</th><th>150%</th><th>إضافي</th><th>خوفش</th></tr></thead>
+            <tbody>
+              ${rows}
+              <tr class="adj"><td colspan="4">فرق الختم (تسوية شهرية)</td><td class="ltr">${fmtHrs(s.s100)}</td><td class="ltr">${fmtHrs(s.s125)}</td><td class="ltr">${fmtHrs(s.s150)}</td><td>-</td><td>-</td></tr>
+              <tr class="adj"><td colspan="4">إضافي شهري 150%</td><td>-</td><td>-</td><td class="ltr">${fmtHrs(s.m150)}</td><td class="ltr">${fmtHrs(s.m150)}</td><td>-</td></tr>
+              <tr class="adj"><td colspan="4">ساعات خوفش شهرية</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="ltr">${fmtHrs(s.mKh)}</td></tr>
+              <tr class="tot"><td colspan="4">TOTAL (100% + خوفش)</td><td class="ltr">${fmtHrs(s.totalH100WithKh)}</td><td class="ltr">${fmtHrs(s.totalH125)}</td><td class="ltr">${fmtHrs(s.totalH150)}</td><td class="ltr">${fmtHrs(s.sumDailyM150 + s.m150)}</td><td class="ltr">${fmtHrs(s.totalKh)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    function renderAnnual() {
+      const st = app.state;
+      const ann = calcAnnual(st, st.year);
+      const bars = ann.months.map(({ m, name, s }) => {
+        const pct = ann.maxNet > 0 && s.hasData ? Math.max(8, Math.round((s.netSalary / ann.maxNet) * 100)) : 4;
+        return `<div class="bar-col" title="${name}: ${fmtMoney(s.netSalary)}" data-act="goto-month" data-m="${m}">
+          <div class="bar-fill ${s.hasData ? '' : 'empty'}" style="height:${pct}%"></div>
+          <span class="bar-lbl">${m + 1}</span>
+        </div>`;
+      }).join('');
+      const rows = ann.months.map(({ m, name, s }) => `
+        <tr class="clickable ${m === st.month ? 'sat' : m % 2 ? 'alt' : ''}" data-act="goto-month" data-m="${m}">
+          <td class="ebold">${name}</td>
+          <td>${s.workDaysCount || '-'}</td>
+          <td class="ltr">${s.hasData ? fmtHrs(s.totalWorkedHours) : '-'}</td>
+          <td class="ltr">${s.hasData ? fmtMoney(s.grossSalary) : '-'}</td>
+          <td class="ltr">${s.hasData ? fmtMoney(s.savingsEnabled ? s.savings : 0) : '-'}</td>
+          <td class="ltr">${s.hasData ? fmtMoney(s.totalTax) : '-'}</td>
+          <td class="ltr ebold">${s.hasData ? fmtMoney(s.netSalary) : '-'}</td>
+        </tr>`).join('');
+
+      return `<div class="space">
+        <div class="card row">
+          <div class="flex">
+            <button type="button" class="btn btn-outline btn-sm" data-act="step-year" data-d="-1">${ico('chevronR', 15)}</button>
+            <strong style="font-size:15px">سنة ${st.year}</strong>
+            <button type="button" class="btn btn-outline btn-sm" data-act="step-year" data-d="1">${ico('chevronL', 15)}</button>
+          </div>
+          <button type="button" class="btn btn-emerald btn-sm" data-act="export-annual-xls">${ico('excel', 15)} Excel سنوي</button>
+        </div>
+
+        <div class="hero">
+          <div class="xs bold" style="opacity:.86">إجمالي صافي السنة (${ann.active} أشهر مسجلة)</div>
+          <div class="hero-amt ltr">${fmtMoney(ann.totalNet)}</div>
+          <div class="hero-foot">
+            <div class="hero-stats">
+              <span><span style="opacity:.8">المتوسط:</span> <strong class="ltr">${fmtMoney(ann.avgNet)}</strong></span>
+              <span><span style="opacity:.8">الأيام:</span> <strong>${ann.totalDays}</strong></span>
+              <span><span style="opacity:.8">التوفير:</span> <strong class="ltr" style="color:#fde68a">${fmtMoney(ann.totalSavings)}</strong></span>
+              <span><span style="opacity:.8">الضريبة:</span> <strong class="ltr" style="color:#fecdd3">${fmtMoney(ann.totalTax)}</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom:4px">مقارنة صافي الرواتب (اضغط على أي شهر)</h3>
+          <div class="chart-box">${bars}</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="slip-tbl">
+            <thead><tr><th>الشهر</th><th>أيام</th><th>ساعات</th><th>إجمالي</th><th>توفير</th><th>ضريبة</th><th>صافي</th></tr></thead>
+            <tbody>
+              ${rows}
+              <tr class="tot"><td>الإجمالي</td><td>${ann.totalDays}</td><td class="ltr">${fmtHrs(ann.totalHours)}</td><td class="ltr">${fmtMoney(ann.totalGross)}</td><td class="ltr">${fmtMoney(ann.totalSavings)}</td><td class="ltr">${fmtMoney(ann.totalTax)}</td><td class="ltr">${fmtMoney(ann.totalNet)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+
+    function renderSettings() {
+      const st = app.state;
+      const locked = peekMonth(st, st.year, st.month).locked;
+      return `<div class="space">
+        <div class="card space">
+          <h3 class="card-title" style="margin:0">بيانات العامل والأجر</h3>
+          <div>
+            <label class="fld-lbl">اسم العامل (يظهر في الكشف وملفات التصدير)</label>
+            <input class="inp" type="text" data-worker="1" value="${esc(st.workerName)}" placeholder="أدخل اسم العامل" />
+          </div>
+          <div class="grid-3">
+            <div><label class="fld-lbl">أجر الساعة</label><input class="inp ltr" type="text" inputmode="decimal" data-setting="baseRate" value="${st.settings.baseRate}" /></div>
+            <div><label class="fld-lbl">بدل الحليب اليومي</label><input class="inp ltr" type="text" inputmode="decimal" data-setting="dailyAllowance" value="${st.settings.dailyAllowance}" /></div>
+            <div><label class="fld-lbl">نسبة التوفير (%)</label><input class="inp ltr" type="text" inputmode="decimal" data-setting="savingsPct" value="${st.settings.savingsPct}" /></div>
+          </div>
+        </div>
+
+        <div class="card space">
+          <h3 class="card-title" style="margin:0">شرائح الضريبة التصاعدية</h3>
+          <div class="grid-2">
+            <div><label class="fld-lbl">سقف الشريحة 1 (8%)</label><input class="inp ltr" type="text" inputmode="decimal" data-setting="taxB1" value="${st.settings.taxB1}" /></div>
+            <div><label class="fld-lbl">سقف الشريحة 2 (12%)</label><input class="inp ltr" type="text" inputmode="decimal" data-setting="taxB2" value="${st.settings.taxB2}" /></div>
+          </div>
+          <div class="xxs muted">ما يتجاوز سقف الشريحة الثانية يُحتسب بنسبة 16% تلقائياً.</div>
+        </div>
+
+        <div class="card space">
+          <h3 class="card-title" style="margin:0">النسخ الاحتياطي (السحابة + الجهاز)</h3>
+          <button type="button" class="btn btn-primary btn-block" data-act="open-drive">${ico('cloud', 17)} نسخ احتياطي واستعادة عبر Google Drive</button>
+          <div class="xxs bold muted">
+            حالة Google Drive: <strong style="color:${app.drive.token ? 'var(--teal)' : 'inherit'}">${app.drive.token ? esc('متصل (' + (app.drive.user?.email || 'حساب Google') + ')') : 'غير مرتبط بعد (اضغط الزر أعلاه لربط حسابك)'}</strong>
+            ${app.lastCloudMeta ? ` • آخر رفع: ${fmtDateAr(app.lastCloudMeta.savedAt)}` : ''}
+          </div>
+          <div>
+            <label class="fld-lbl">وضع الاستيراد المحلي</label>
+            <select class="sel" data-restore-mode="1">
+              <option value="merge" ${app.restoreMode === 'merge' ? 'selected' : ''}>دمج ذكي (حفظ الأشهر الحالية + إضافة/تحديث)</option>
+              <option value="replace" ${app.restoreMode === 'replace' ? 'selected' : ''}>استبدال كامل للبيانات</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary" data-act="export-json">${ico('download', 15)} تصدير نسخة JSON</button>
+            <button type="button" class="btn btn-soft" data-act="share-json">${ico('share', 15)} مشاركة نسخة</button>
+            <button type="button" class="btn btn-outline" data-act="import-json">${ico('upload', 15)} استيراد نسخة JSON</button>
+            <button type="button" class="btn btn-outline" ${app.hasRollingSnap ? '' : 'disabled'} data-act="restore-rolling">${ico('refresh', 15)} استعادة آخر لقطة</button>
+          </div>
+          <input type="file" id="json-file-input" accept="application/json,.json" style="display:none" />
+          <div class="xxs muted">آخر نسخة احتياطية: <strong>${fmtDateAr(app.lastBackupAt)}</strong></div>
+        </div>
+
+        <div class="card space">
+          <h3 class="card-title" style="margin:0">الحماية والأمان</h3>
+          <div class="row">
+            <div>
+              <div class="xs ebold">حماية التخزين المحلي</div>
+              <div class="xxs muted">${app.storagePersisted === true ? 'مفعّلة — المتصفح يحمي بياناتك من الحذف التلقائي.' : 'تفعيل هذه الميزة يتحكم به المتصفح ونظام الجهاز نفسه وقد يرفضها بعض المتصفحات. يحتفظ التطبيق بنسخة محلية مزدوجة تلقائياً (حتى 10 لقطات)، وننصح أيضاً بالنسخ الاحتياطي عبر Google Drive أو JSON.'}</div>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" ${app.storagePersisted === true ? 'disabled' : ''} data-act="request-persist">${ico('shield', 14)} ${app.storagePersisted === true ? 'مفعّلة' : 'تفعيل'}</button>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--bd);margin:8px 0" />
+          <div class="row">
+            <div>
+              <div class="xs ebold">قفل التطبيق برمز PIN</div>
+              <div class="xxs muted">${app.pinEnabled ? 'مفعّل لحماية الخصوصية عند فتح التطبيق.' : 'غير مفعّل حالياً.'}</div>
+            </div>
+            <div class="flex">
+              <button type="button" class="btn btn-outline btn-sm" data-act="open-pin">${ico('lock', 14)} ${app.pinEnabled ? 'تغيير' : 'تفعيل'}</button>
+              ${app.pinEnabled ? `<button type="button" class="btn btn-danger-soft btn-sm" data-act="disable-pin">إيقاف</button>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="card space">
+          <h3 class="card-title" style="margin:0">إدارة البيانات</h3>
+          <div class="grid-2">
+            <div>
+              <button type="button" class="btn btn-amber btn-block" ${locked ? 'disabled' : ''} data-act="clear-month">${ico(locked ? 'lock' : 'trash', 15)} مسح الشهر الحالي</button>
+              ${locked ? `<div class="xxs bold" style="color:var(--amber);margin-top:4px">الشهر الحالي مقفل — افتح القفل أولاً للسماح بالمسح.</div>` : ''}
+            </div>
+            <button type="button" class="btn btn-danger-soft" data-act="reset-all">${ico('trash', 15)} إعادة ضبط المصنع</button>
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center">
+          <div class="xs ebold">Ciment 2027 • ${APP_VERSION}</div>
+          <div class="xxs muted" style="margin-top:2px">تطوير: ${DEVELOPER_NAME}</div>
+          <div class="flex" style="justify-content:center;margin-top:10px">
+            <a class="btn btn-emerald-soft btn-sm" href="${DEVELOPER_WHATSAPP}" target="_blank" rel="noopener noreferrer">${ico('ext', 13)} WhatsApp</a>
+            <a class="btn btn-blue-soft btn-sm" href="${DEVELOPER_FACEBOOK}" target="_blank" rel="noopener noreferrer">${ico('ext', 13)} Facebook</a>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderDriveModal() {
+      const d = app.drive;
+      const toPrune = getFilesToPrune(d.files, app.driveRetention);
+      const latest = d.files[0] || null;
+      const localOrigin = !isHttpOrigin();
+
+      let inner = '';
+      if (localOrigin) {
+        inner = `<div class="space" style="text-align:center;padding:8px 0">
+          <div class="banner banner-err" style="text-align:right">
+            <div class="ebold">هذه نسخة ملف محلي (file://)</div>
+            <div class="xs" style="margin-top:4px">Google يمنع تسجيل الدخول إلى Google Drive من الملفات المحلية على الجهاز لأسباب أمنية. لربط حسابك وحفظ النسخ السحابية، افتح التطبيق من رابط الموقع مباشرة.</div>
+          </div>
+          <a class="btn btn-primary btn-block" href="${HOSTED_APP_URL}" target="_blank" rel="noopener noreferrer">${ico('ext', 16)} فتح رابط الموقع للربط بـ Google Drive</a>
+          <button type="button" class="btn btn-soft btn-block" data-act="export-json">${ico('download', 15)} تنزيل نسخة احتياطية محلية JSON</button>
+        </div>`;
+      } else if (!d.token) {
+        inner = `<div class="space" style="text-align:center;padding:10px 0">
+          <div class="xs muted" style="line-height:1.6">
+            اربط حسابك في Google لحفظ سجلاتك داخل مجلد <strong>${DRIVE_FOLDER_NAME}</strong> في Google Drive واستعادتها من أي جهاز.
+          </div>
+          <div style="padding:6px 0">
+            <button type="button" class="google-btn" ${d.signingIn ? 'disabled' : ''} data-act="drive-signin">
+              ${d.signingIn ? ico('loader', 18, 'spin') : googleLogo()}
+              <span class="ltr">${d.signingIn ? 'جارٍ تسجيل الدخول...' : 'Sign in with Google'}</span>
+            </button>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline btn-sm" ${d.signingIn ? 'disabled' : ''} data-act="drive-signin-redirect">تسجيل الدخول بدون نافذة منبثقة (للهاتف)</button>
+          </div>
+          ${d.authNotice ? `<div class="banner banner-err" style="text-align:right">
+            <div class="xs bold">${esc(d.authNotice.message)}</div>
+            ${d.authNotice.suggestOpenExternal ? `<a class="btn btn-primary btn-sm" style="margin-top:8px" href="${HOSTED_APP_URL}" target="_blank" rel="noopener noreferrer">${ico('ext', 14)} فتح في متصفح خارجي</a>` : ''}
+          </div>` : ''}
+          <details class="help-box" style="text-align:right">
+            <summary>كيف أسمح بالنوافذ المنبثقة على الهاتف؟</summary>
+            <ol>
+              <li><strong>Chrome (أندرويد):</strong> الإعدادات ← إعدادات المواقع ← النوافذ المنبثقة وعمليات إعادة التوجيه ← تفعيل السماح.</li>
+              <li><strong>Safari (آيفون):</strong> الإعدادات ← Safari ← إيقاف خيار «حظر النوافذ المنبثقة».</li>
+            </ol>
+          </details>
+        </div>`;
+      } else {
+        const listHtml = d.loading
+          ? `<div class="xs muted" style="text-align:center;padding:18px">${ico('loader', 18, 'spin')} جارٍ تحميل النسخ...</div>`
+          : d.listError
+            ? `<div class="banner banner-err xs">${esc(d.listError)}</div>`
+            : !d.files.length
+              ? `<div class="xs muted" style="text-align:center;padding:18px;border:1px dashed var(--bd-2);border-radius:12px">لا توجد نسخ احتياطية محفوظة بعد على Google Drive.</div>`
+              : d.files.map((f) => `<div class="drive-file">
+                  <div>
+                    <div class="drive-file-name ltr">${esc(f.name)}</div>
+                    <div class="xxs muted">${fmtDateAr(f.modifiedTime)} • ${fmtBytes(f.size)}</div>
+                  </div>
+                  <div class="flex wrap">
+                    <button type="button" class="btn btn-soft btn-sm" ${d.busy ? 'disabled' : ''} data-act="drive-restore-prep" data-id="${esc(f.id)}">${ico('download', 13)} معاينة واستعادة</button>
+                    <button type="button" class="btn btn-outline btn-sm" ${d.busy ? 'disabled' : ''} data-act="drive-overwrite-ask" data-id="${esc(f.id)}">${ico('upload', 13)} تحديث</button>
+                    <button type="button" class="btn btn-danger-soft btn-sm" ${d.busy ? 'disabled' : ''} data-act="drive-delete-ask" data-id="${esc(f.id)}">${ico('trash', 13)} حذف</button>
+                  </div>
+                </div>`).join('');
+
+        let confirmBox = '';
+        if (d.confirm?.kind === 'restore') {
+          const p = d.confirm.preview;
+          confirmBox = `<div class="banner space">
+            <div class="ebold">معاينة قبل الاستعادة (${d.confirm.mode === 'replace' ? 'استبدال كامل' : 'دمج ذكي'})</div>
+            <div class="xs">الملف: <strong class="ltr">${esc(d.confirm.file.name)}</strong><br/>العامل: <strong>${esc(p.workerName || '—')}</strong> • الأشهر: <strong>${p.monthsCount}</strong> • الأيام المسجلة: <strong>${p.activeDaysCount}</strong>${p.exportedAt ? `<br/>تاريخ التصدير: ${fmtDateAr(p.exportedAt)}` : ''}</div>
+            <div class="flex"><button type="button" class="btn btn-primary btn-sm" data-act="drive-restore-confirm">تأكيد الاستعادة</button><button type="button" class="btn btn-outline btn-sm" data-act="drive-confirm-cancel">إلغاء</button></div>
+          </div>`;
+        } else if (d.confirm?.kind === 'overwrite') {
+          confirmBox = `<div class="banner space"><div class="xs ebold">استبدال النسخة "${esc(d.confirm.file.name)}" بالبيانات الحالية؟</div><div class="flex"><button type="button" class="btn btn-primary btn-sm" data-act="drive-overwrite-confirm">نعم، تحديث</button><button type="button" class="btn btn-outline btn-sm" data-act="drive-confirm-cancel">إلغاء</button></div></div>`;
+        } else if (d.confirm?.kind === 'delete') {
+          confirmBox = `<div class="banner banner-err space"><div class="xs ebold">حذف النسخة "${esc(d.confirm.file.name)}" نهائياً من Google Drive؟</div><div class="flex"><button type="button" class="btn btn-rose btn-sm" data-act="drive-delete-confirm">نعم، حذف</button><button type="button" class="btn btn-outline btn-sm" data-act="drive-confirm-cancel">إلغاء</button></div></div>`;
+        } else if (d.confirm?.kind === 'prune') {
+          confirmBox = `<div class="banner banner-err space"><div class="xs ebold">حذف ${d.confirm.files.length} نسخة قديمة والاحتفاظ بأحدث ${app.driveRetention} نسخ فقط؟</div><div class="flex"><button type="button" class="btn btn-rose btn-sm" data-act="drive-prune-confirm">نعم، تنظيف</button><button type="button" class="btn btn-outline btn-sm" data-act="drive-confirm-cancel">إلغاء</button></div></div>`;
+        }
+
+        inner = `<div class="space">
+          <div class="stat-box stat-teal row">
+            <div style="min-width:0">
+              <div class="xxs bold">متصل بحساب Google Drive</div>
+              <div class="xs ebold ltr" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.user?.email || d.user?.displayName || 'حساب Google')}</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-act="drive-signout">${ico('logout', 13)} خروج</button>
+          </div>
+          <div class="flex xxs bold muted">${ico('folder', 14)}<span>المجلد: <strong>${DRIVE_FOLDER_NAME}</strong></span></div>
+          ${d.status ? `<div class="banner ${d.status.ok ? 'banner-ok' : 'banner-err'} xs bold">${esc(d.status.text)}</div>` : ''}
+          ${confirmBox}
+          <div class="grid-2">
+            <button type="button" class="btn btn-primary" ${d.busy ? 'disabled' : ''} data-act="drive-upload-new">${ico('upload', 15)} ${d.busy === 'upload' ? 'جارٍ الرفع...' : 'حفظ نسخة جديدة'}</button>
+            <button type="button" class="btn btn-soft" ${d.busy || !latest ? 'disabled' : ''} data-act="drive-overwrite-latest">${ico('refresh', 15)} تحديث آخر نسخة</button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="fld-lbl">وضع الاستعادة</label>
+              <select class="sel" data-drive-mode="1" style="font-size:12px;padding:6px 8px">
+                <option value="merge" ${d.restoreMode === 'merge' ? 'selected' : ''}>دمج ذكي</option>
+                <option value="replace" ${d.restoreMode === 'replace' ? 'selected' : ''}>استبدال كامل</option>
+              </select>
+            </div>
+            <div>
+              <label class="fld-lbl">الاحتفاظ بأحدث</label>
+              <select class="sel" data-drive-ret="1" style="font-size:12px;padding:6px 8px">
+                <option value="0" ${app.driveRetention === 0 ? 'selected' : ''}>كل النسخ</option>
+                <option value="5" ${app.driveRetention === 5 ? 'selected' : ''}>5 نسخ</option>
+                <option value="10" ${app.driveRetention === 10 ? 'selected' : ''}>10 نسخ</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <span class="xs ebold">النسخ المحفوظة (${d.files.length})</span>
+            <div class="flex">
+              ${toPrune.length ? `<button type="button" class="btn btn-danger-soft btn-sm" ${d.busy ? 'disabled' : ''} data-act="drive-prune-ask">تنظيف (${toPrune.length})</button>` : ''}
+              <button type="button" class="btn btn-outline btn-sm" ${d.loading ? 'disabled' : ''} data-act="drive-refresh">${ico('refresh', 13)} تحديث</button>
+            </div>
+          </div>
+          <div class="space" style="max-height:260px;overflow-y:auto">${listHtml}</div>
+        </div>`;
+      }
+
+      return `<div class="modal-backdrop" data-act="modal-bg">
+        <div class="modal-card wide">
+          <div class="row" style="margin-bottom:10px">
+            <div class="flex">${ico('cloud', 20)}<strong style="font-size:14px">النسخ الاحتياطي على Google Drive</strong></div>
+            <button type="button" class="btn btn-outline btn-sm" data-act="close-modal">${ico('x', 15)}</button>
+          </div>
+          ${inner}
+        </div>
+      </div>`;
+    }
+
+    function renderModal() {
+      const m = app.modal;
+      if (!m) return '';
+      if (m.type === 'drive') return renderDriveModal();
+      if (m.type === 'confirm') {
+        return `<div class="modal-backdrop" data-act="modal-bg"><div class="modal-card space">
+          <div class="ebold" style="font-size:15px">${esc(m.title)}</div>
+          <div class="xs muted">${esc(m.message)}</div>
+          <div class="flex" style="justify-content:flex-end">
+            <button type="button" class="btn btn-outline btn-sm" data-act="close-modal">إلغاء</button>
+            <button type="button" class="btn ${m.danger ? 'btn-rose' : 'btn-primary'} btn-sm" data-act="confirm-ok">${esc(m.okLabel)}</button>
+          </div>
+        </div></div>`;
+      }
+      if (m.type === 'picker') {
+        const y = app.state.year;
+        const btns = MONTHS_AR.map((nm, i) => `<button type="button" class="btn ${i === app.state.month ? 'btn-primary' : 'btn-outline'} btn-sm" data-act="pick-month" data-m="${i}">${nm}</button>`).join('');
+        return `<div class="modal-backdrop" data-act="modal-bg"><div class="modal-card space">
+          <div class="row"><strong style="font-size:14px">اختيار الشهر والسنة</strong><button type="button" class="btn btn-outline btn-sm" data-act="close-modal">${ico('x', 15)}</button></div>
+          <div class="row" style="justify-content:center">
+            <button type="button" class="btn btn-outline btn-sm" data-act="step-year" data-d="-1">${ico('chevronR', 15)}</button>
+            <strong style="font-size:16px;min-width:64px;text-align:center">${y}</strong>
+            <button type="button" class="btn btn-outline btn-sm" data-act="step-year" data-d="1">${ico('chevronL', 15)}</button>
+          </div>
+          <div class="grid-3">${btns}</div>
+        </div></div>`;
+      }
+      if (m.type === 'day') {
+        const st = app.state;
+        const md = peekMonth(st, st.year, st.month);
+        const day = m.day;
+        const dow = new Date(st.year, st.month, day).getDay();
+        const cur = md.days[String(day)] || { in: '', out: '', manual150: 0, khofesh: 0 };
+        const pr = calcDay(cur, dow);
+        const presets = st.presets.map((p, i) => `<button type="button" class="btn btn-soft btn-sm" ${md.locked ? 'disabled' : ''} data-act="apply-preset" data-i="${i}">${esc(p.label)} (${p.in}-${p.out})</button>`).join('');
+        return `<div class="modal-backdrop" data-act="modal-bg"><div class="modal-card space">
+          <div class="row">
+            <div><strong style="font-size:14px">${DAYS_AR[dow]} ${day} ${MONTHS_AR[st.month]} ${st.year}</strong>${md.locked ? `<div class="xxs bold" style="color:var(--amber)">الشهر مقفل — عرض فقط</div>` : ''}</div>
+            <button type="button" class="btn btn-outline btn-sm" data-act="close-modal">${ico('x', 15)}</button>
+          </div>
+          <div class="flex wrap">${presets}</div>
+          <div class="grid-2">
+            <div><label class="fld-lbl">دخول</label><input id="de-in" class="inp ltr" type="time" ${md.locked ? 'disabled' : ''} value="${esc(cur.in)}" /></div>
+            <div><label class="fld-lbl">خروج</label><input id="de-out" class="inp ltr" type="time" ${md.locked ? 'disabled' : ''} value="${esc(cur.out)}" /></div>
+            <div><label class="fld-lbl">إضافي 150% (س)</label><input id="de-m150" class="inp ltr" type="text" inputmode="decimal" ${md.locked ? 'disabled' : ''} value="${cur.manual150 || ''}" placeholder="0" /></div>
+            <div><label class="fld-lbl">خوفش (س)</label><input id="de-kh" class="inp ltr" type="text" inputmode="decimal" ${md.locked ? 'disabled' : ''} value="${cur.khofesh || ''}" placeholder="0" /></div>
+          </div>
+          <div id="de-preview" class="stat-box xs bold">${pr.worked ? `صافي: ${fmtHrsCompact(pr.netHours)} س (100%: ${fmtHrsCompact(pr.h100)} • 125%: ${fmtHrsCompact(pr.h125)} • 150%: ${fmtHrsCompact(pr.h150)})${pr.breakDeducted ? ' • خُصمت ساعة استراحة' : ''}` : 'أدخل وقت الدخول والخروج لحساب الساعات تلقائياً.'}</div>
+          <div class="row">
+            ${!md.locked ? `<button type="button" class="btn btn-danger-soft btn-sm" data-act="delete-day" data-day="${day}">${ico('trash', 14)} مسح اليوم</button>` : '<span></span>'}
+            <div class="flex">
+              <button type="button" class="btn btn-outline btn-sm" data-act="close-modal">إغلاق</button>
+              ${!md.locked ? `<button type="button" class="btn btn-primary btn-sm" data-act="save-day" data-day="${day}">حفظ اليوم</button>` : ''}
+            </div>
+          </div>
+        </div></div>`;
+      }
+      if (m.type === 'pin') {
+        return `<div class="modal-backdrop" data-act="modal-bg"><div class="modal-card space">
+          <div class="row"><strong>إعداد رمز PIN (4 أرقام أو أكثر)</strong><button type="button" class="btn btn-outline btn-sm" data-act="close-modal">${ico('x', 15)}</button></div>
+          <input id="pin-new-1" class="inp ltr" type="password" inputmode="numeric" placeholder="الرمز الجديد" />
+          <input id="pin-new-2" class="inp ltr" type="password" inputmode="numeric" placeholder="تأكيد الرمز" />
+          <div class="flex" style="justify-content:flex-end">
+            <button type="button" class="btn btn-outline btn-sm" data-act="close-modal">إلغاء</button>
+            <button type="button" class="btn btn-primary btn-sm" data-act="save-pin">حفظ الرمز</button>
+          </div>
+        </div></div>`;
+      }
+      return '';
+    }
+
+    function render() {
+      const root = document.getElementById('root');
+      if (app.pinLocked) {
+        root.innerHTML = `<div class="pin-screen"><div class="pin-card space">
+          <div style="margin:0 auto;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center">${ico('lock', 26)}</div>
+          <div class="ebold" style="font-size:18px">Ciment 2027 • ${APP_VERSION}</div>
+          <div class="xs" style="opacity:.82">أدخل رمز PIN لفتح التطبيق</div>
+          <input id="pin-unlock-inp" class="inp ltr" style="text-align:center;color:#0f172a" type="password" inputmode="numeric" placeholder="••••" />
+          ${app.pinErr ? `<div class="xs bold" style="color:#fecdd3">${esc(app.pinErr)}</div>` : ''}
+          <button type="button" class="btn btn-primary btn-block" data-act="unlock-pin">فتح القفل</button>
+        </div></div>`;
+        return;
+      }
+
+      const content = app.tab === 'home' ? renderHome()
+        : app.tab === 'days' ? renderDays()
+        : app.tab === 'payslip' ? renderPayslip()
+        : app.tab === 'annual' ? renderAnnual()
+        : renderSettings();
+
+      const nav = [
+        ['home', 'home', 'الرئيسية'],
+        ['days', 'calendar', 'الأيام'],
+        ['payslip', 'receipt', 'كشف الراتب'],
+        ['annual', 'chart', 'السنوي'],
+        ['settings', 'settings', 'الإعدادات'],
+      ].map(([id, ic, lbl]) => `<button type="button" class="nav-btn ${app.tab === id ? 'active' : ''}" data-act="nav" data-tab="${id}">${ico(ic, 20)}<span>${lbl}</span></button>`).join('');
+
+      root.innerHTML = `
+        <header class="app-header no-print">
+          <div class="header-inner">
+            <div class="brand">
+              <div class="brand-icon">${ico('chart', 19)}</div>
+              <div>
+                <div class="brand-title">Ciment 2027</div>
+                <div class="brand-sub">${APP_VERSION}</div>
+              </div>
+            </div>
+            <div class="month-bar">
+              <button type="button" class="month-btn" data-act="step-month" data-d="-1" aria-label="الشهر السابق">${ico('chevronR', 17)}</button>
+              <button type="button" class="month-label" data-act="open-picker">${MONTHS_AR[app.state.month]} ${app.state.year}</button>
+              <button type="button" class="month-btn" data-act="step-month" data-d="1" aria-label="الشهر التالي">${ico('chevronL', 17)}</button>
+            </div>
+            <div class="hdr-actions">
+              <button type="button" class="icon-btn" data-act="open-drive" aria-label="Google Drive">${ico('cloud', 18)}${app.drive.token ? '<span class="dot-online"></span>' : ''}</button>
+              <button type="button" class="icon-btn" data-act="toggle-dark" aria-label="الوضع الليلي">${ico(app.darkMode ? 'sun' : 'moon', 18)}</button>
+            </div>
+          </div>
+        </header>
+        <main class="container">${content}</main>
+        <nav class="bottom-nav no-print"><div class="nav-inner">${nav}</div></nav>
+        ${renderModal()}
+        ${app.toast ? `<div class="toast ${app.toast.isErr ? 'err' : ''}">${esc(app.toast.msg)}</div>` : ''}`;
+    }
+
+    /* =================== EVENTS =================== */
+    document.addEventListener('click', async (e) => {
+      const target = e.target.closest('[data-act]');
+      if (!target) return;
+      const act = target.dataset.act;
+
+      if (act === 'modal-bg') { if (e.target === target) { app.modal = null; render(); } return; }
+      if (act === 'close-modal') { app.modal = null; render(); return; }
+      if (act === 'nav') { app.tab = target.dataset.tab; window.scrollTo({ top: 0 }); render(); return; }
+      if (act === 'toggle-dark') { app.darkMode = !app.darkMode; document.documentElement.classList.toggle('dark', app.darkMode); writeLS(DARK_MODE_KEY, app.darkMode ? '1' : '0'); render(); return; }
+      if (act === 'open-picker') { app.modal = { type: 'picker' }; render(); return; }
+      if (act === 'step-month') {
+        const d = Number(target.dataset.d);
+        let m = app.state.month + d, y = app.state.year;
+        if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; }
+        commitState({ ...app.state, year: Math.min(2050, Math.max(2020, y)), month: m });
+        return;
+      }
+      if (act === 'step-year') {
+        const y = Math.min(2050, Math.max(2020, app.state.year + Number(target.dataset.d)));
+        commitState({ ...app.state, year: y });
+        return;
+      }
+      if (act === 'pick-month') { commitState({ ...app.state, month: Number(target.dataset.m) }); app.modal = null; render(); return; }
+      if (act === 'goto-month') { commitState({ ...app.state, month: Number(target.dataset.m) }); app.tab = 'payslip'; render(); return; }
+      if (act === 'filter-days') { app.filterRecorded = target.dataset.val === '1'; render(); return; }
+      if (act === 'quick-today') {
+        const n = new Date();
+        commitState({ ...app.state, year: n.getFullYear(), month: n.getMonth() });
+        app.modal = { type: 'day', day: n.getDate() };
+        render(); return;
+      }
+      if (act === 'jump-today') {
+        const n = new Date();
+        if (n.getFullYear() === app.state.year && n.getMonth() === app.state.month) {
+          const el = document.getElementById('today-row');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          else { app.modal = { type: 'day', day: n.getDate() }; render(); }
+        } else { app.modal = { type: 'day', day: 1 }; render(); }
+        return;
+      }
+      if (act === 'edit-day') { app.modal = { type: 'day', day: Number(target.dataset.day) }; render(); return; }
+      if (act === 'apply-preset') {
+        const p = app.state.presets[Number(target.dataset.i)];
+        if (p) {
+          const iEl = document.getElementById('de-in'), oEl = document.getElementById('de-out');
+          if (iEl) iEl.value = p.in;
+          if (oEl) oEl.value = p.out;
+          updateDayPreview();
+        }
+        return;
+      }
+      if (act === 'save-day') {
+        const day = Number(target.dataset.day);
+        const entry = sanitizeDay({
+          in: document.getElementById('de-in')?.value || '',
+          out: document.getElementById('de-out')?.value || '',
+          manual150: document.getElementById('de-m150')?.value || '0',
+          khofesh: document.getElementById('de-kh')?.value || '0',
+        });
+        updateMonth((m) => { if (entry) m.days[String(day)] = entry; else delete m.days[String(day)]; return m; });
+        app.modal = null; notify(`تم حفظ يوم ${day}`); return;
+      }
+      if (act === 'delete-day') {
+        const day = Number(target.dataset.day);
+        updateMonth((m) => { delete m.days[String(day)]; return m; });
+        app.modal = null; notify(`تم مسح يوم ${day}`); return;
+      }
+      if (act === 'toggle-lock') { updateMonth((m) => ({ ...m, locked: !m.locked })); notify(peekMonth(app.state, app.state.year, app.state.month).locked ? 'تم قفل الشهر' : 'تم فتح قفل الشهر'); return; }
+      if (act === 'export-month-xls') { notify(`تم تصدير Excel: ${exportMonthXls(app.state)}`); return; }
+      if (act === 'export-annual-xls') { notify(`تم تصدير Excel السنوي: ${exportAnnualXls(app.state)}`); return; }
+      if (act === 'print-slip') { printCurrentPayslip(app.state); return; }
+      if (act === 'dismiss-backup') { app.backupDismissedAt = Date.now(); writeLS(BACKUP_DISMISSED_KEY, String(app.backupDismissedAt)); render(); return; }
+      if (act === 'export-json') {
+        const name = driveFileName();
+        downloadBlob(new Blob([buildBackupPayload(app.state)], { type: 'application/json;charset=utf-8' }), name);
+        app.lastBackupAt = Date.now(); writeLS(LAST_BACKUP_KEY, String(app.lastBackupAt));
+        notify(`تم حفظ النسخة: ${name}`); return;
+      }
+      if (act === 'share-json') {
+        const payload = buildBackupPayload(app.state);
+        const name = driveFileName();
+        try {
+          const file = new File([payload], name, { type: 'application/json' });
+          if (navigator.canShare?.({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'نسخة احتياطية Ciment 2027' });
+            app.lastBackupAt = Date.now(); writeLS(LAST_BACKUP_KEY, String(app.lastBackupAt));
+            notify('تمت مشاركة النسخة الاحتياطية'); return;
+          }
+        } catch (err) { if (err?.name === 'AbortError') return; }
+        downloadBlob(new Blob([payload], { type: 'application/json;charset=utf-8' }), name);
+        app.lastBackupAt = Date.now(); writeLS(LAST_BACKUP_KEY, String(app.lastBackupAt));
+        notify(`تم تنزيل النسخة: ${name}`); return;
+      }
+      if (act === 'import-json') { document.getElementById('json-file-input')?.click(); return; }
+      if (act === 'restore-rolling') {
+        const snap = await idbLatestRolling();
+        if (!snap?.state) return notify('لا توجد لقطة محلية متاحة حالياً.', true);
+        openConfirm('استعادة آخر لقطة تلقائية', `هل تريد استعادة اللقطة المحفوظة بتاريخ ${fmtDateAr(snap.id)}؟`, () => { commitState(parseState(snap.state)); notify('تمت استعادة آخر لقطة محلية'); });
+        return;
+      }
+      if (act === 'request-persist') {
+        if (!navigator.storage?.persist) return notify('المتصفح الحالي لا يدعم هذه الميزة.', true);
+        const ok = await navigator.storage.persist();
+        app.storagePersisted = ok;
+        notify(ok ? 'تم تفعيل حماية التخزين المحلي' : 'المتصفح لم يفعّل الحماية — اعتمد على النسخ الاحتياطي', !ok);
+        return;
+      }
+      if (act === 'open-pin') { app.modal = { type: 'pin' }; render(); return; }
+      if (act === 'save-pin') {
+        const p1 = (document.getElementById('pin-new-1')?.value || '').trim();
+        const p2 = (document.getElementById('pin-new-2')?.value || '').trim();
+        if (p1.length < 4) return notify('يجب أن يكون الرمز 4 أرقام على الأقل.', true);
+        if (p1 !== p2) return notify('الرمزان غير متطابقين.', true);
+        const salt = genSalt();
+        writeLS(PIN_SALT_KEY, salt); writeLS(PIN_HASH_KEY, await hashPin(p1, salt));
+        app.pinEnabled = true; app.modal = null; notify('تم تفعيل رمز PIN'); return;
+      }
+      if (act === 'disable-pin') {
+        openConfirm('إيقاف رمز PIN', 'هل تريد إزالة قفل رمز PIN عن التطبيق؟', () => {
+          removeLS(PIN_HASH_KEY); removeLS(PIN_SALT_KEY);
+          app.pinEnabled = false; app.pinLocked = false; notify('تم إيقاف رمز PIN');
+        }, true, 'إيقاف');
+        return;
+      }
+      if (act === 'unlock-pin') {
+        const pin = (document.getElementById('pin-unlock-inp')?.value || '').trim();
+        const ok = (await hashPin(pin, readLS(PIN_SALT_KEY))) === readLS(PIN_HASH_KEY);
+        if (ok) { app.pinLocked = false; app.pinErr = ''; render(); }
+        else { app.pinErr = 'رمز PIN غير صحيح.'; render(); }
+        return;
+      }
+      if (act === 'clear-month') {
+        if (peekMonth(app.state, app.state.year, app.state.month).locked) return notify('الشهر الحالي مقفل — افتح القفل أولاً.', true);
+        openConfirm('مسح بيانات الشهر الحالي', `هل تريد مسح جميع أيام وإضافات شهر ${MONTHS_AR[app.state.month]} ${app.state.year}؟`, async () => {
+          await idbSaveRolling(app.state, 'before-clear-month'); app.hasRollingSnap = true;
+          updateMonth(() => emptyMonth()); notify('تم مسح بيانات الشهر الحالي');
+        }, true, 'مسح الشهر');
+        return;
+      }
+      if (act === 'reset-all') {
+        openConfirm('إعادة ضبط المصنع', 'سيتم مسح جميع الشهور والإعدادات والبدء من الصفر. سنحفظ لقطة طوارئ محلية أولاً.', async () => {
+          await idbSaveRolling(app.state, 'before-reset'); app.hasRollingSnap = true;
+          commitState(defaultState()); notify('تمت إعادة ضبط التطبيق');
+        }, true, 'مسح الكل');
+        return;
+      }
+      if (act === 'confirm-ok') { const fn = app.modal?.onConfirm; app.modal = null; if (fn) await fn(); render(); return; }
+
+      // Drive modal events
+      if (act === 'open-drive') { await openDriveModal(); return; }
+      if (act === 'drive-signin') { await driveSignIn(false); return; }
+      if (act === 'drive-signin-redirect') { await driveSignIn(true); return; }
+      if (act === 'drive-signout') { await driveSignOut(); return; }
+      if (act === 'drive-refresh') { await refreshDriveFiles(); return; }
+      if (act === 'drive-upload-new') { await driveUploadNew(); return; }
+      if (act === 'drive-overwrite-latest') { if (app.drive.files[0]) { app.drive.confirm = { kind: 'overwrite', file: app.drive.files[0] }; render(); } return; }
+      if (act === 'drive-overwrite-ask') { const f = app.drive.files.find((x) => x.id === target.dataset.id); if (f) { app.drive.confirm = { kind: 'overwrite', file: f }; render(); } return; }
+      if (act === 'drive-overwrite-confirm') { if (app.drive.confirm?.file) await driveOverwrite(app.drive.confirm.file); return; }
+      if (act === 'drive-restore-prep') { await drivePrepareRestore(target.dataset.id); return; }
+      if (act === 'drive-restore-confirm') { await driveConfirmRestore(); return; }
+      if (act === 'drive-delete-ask') { const f = app.drive.files.find((x) => x.id === target.dataset.id); if (f) { app.drive.confirm = { kind: 'delete', file: f }; render(); } return; }
+      if (act === 'drive-delete-confirm') { await driveConfirmDelete(); return; }
+      if (act === 'drive-prune-ask') { const files = getFilesToPrune(app.drive.files, app.driveRetention); if (files.length) { app.drive.confirm = { kind: 'prune', files }; render(); } return; }
+      if (act === 'drive-prune-confirm') { await driveConfirmPrune(); return; }
+      if (act === 'drive-confirm-cancel') { app.drive.confirm = null; render(); return; }
+    });
+
+    function updateDayPreview() {
+      const box = document.getElementById('de-preview');
+      if (!box || app.modal?.type !== 'day') return;
+      const dow = new Date(app.state.year, app.state.month, app.modal.day).getDay();
+      const pr = calcDay({
+        in: document.getElementById('de-in')?.value || '',
+        out: document.getElementById('de-out')?.value || '',
+        manual150: document.getElementById('de-m150')?.value || '0',
+        khofesh: document.getElementById('de-kh')?.value || '0',
+      }, dow);
+      box.textContent = pr.worked
+        ? `صافي: ${fmtHrsCompact(pr.netHours)} س (100%: ${fmtHrsCompact(pr.h100)} • 125%: ${fmtHrsCompact(pr.h125)} • 150%: ${fmtHrsCompact(pr.h150)})${pr.breakDeducted ? ' • خُصمت ساعة استراحة' : ''}`
+        : 'أدخل وقت الدخول والخروج لحساب الساعات تلقائياً.';
+    }
+
+    document.addEventListener('input', (e) => {
+      if (['de-in', 'de-out', 'de-m150', 'de-kh'].includes(e.target.id)) updateDayPreview();
+    });
+
+    document.addEventListener('change', async (e) => {
+      const t = e.target;
+      if (t.id === 'json-file-input') {
+        const f = t.files?.[0]; t.value = '';
+        if (!f) return;
+        try {
+          const raw = await f.text();
+          const info = inspectBackup(raw);
+          openConfirm('استيراد نسخة احتياطية', `العامل: ${info.workerName || '—'} • الأشهر: ${info.monthsCount} • الأيام: ${info.activeDaysCount}. المتابعة بوضع «${app.restoreMode === 'replace' ? 'استبدال كامل' : 'دمج ذكي'}»؟`, async () => {
+            await idbSaveRolling(app.state, 'before-import'); app.hasRollingSnap = true;
+            commitState(applyBackup(app.state, raw, app.restoreMode));
+            notify('تم استيراد النسخة الاحتياطية بنجاح');
+          });
+        } catch { notify('ملف JSON غير صالح أو تعذرت قراءته.', true); }
+        return;
+      }
+      if (t.dataset.worker) { commitState({ ...app.state, workerName: t.value.trim() }); return; }
+      if (t.dataset.setting) {
+        const key = t.dataset.setting;
+        const val = round2(toNonNegNum(t.value, DEFAULT_SETTINGS[key]));
+        const nextSettings = sanitizeSettings({ ...app.state.settings, [key]: val });
+        commitState({ ...app.state, settings: nextSettings });
+        return;
+      }
+      if (t.dataset.extra) {
+        const key = t.dataset.extra;
+        const signed = key === 'stamp100' || key === 'stamp125' || key === 'stamp150' || key === 'moneyExtra';
+        const val = round2(signed ? toFiniteNum(t.value, 0) : toNonNegNum(t.value, 0));
+        updateExtras({ [key]: val });
+        return;
+      }
+      if (t.dataset.toggle) { updateExtras({ [t.dataset.toggle]: t.checked }); return; }
+      if (t.dataset.restoreMode) { app.restoreMode = t.value; return; }
+      if (t.dataset.driveMode) { app.drive.restoreMode = t.value; return; }
+      if (t.dataset.driveRet) { app.driveRetention = Number(t.value); writeLS(DRIVE_RETENTION_KEY, String(app.driveRetention)); render(); return; }
+    });
+
+    /* =================== BOOT =================== */
+    render();
+    (async () => {
+      // Auto-recover from IndexedDB if localStorage was wiped
+      if (!readLS(STORAGE_KEY)) {
+        const rec = await idbLoadState();
+        if (rec) { app.state = rec; persistState(rec); render(); }
+      }
+      app.hasRollingSnap = Boolean(await idbLatestRolling());
+      if (navigator.storage?.persisted) {
+        try { app.storagePersisted = await navigator.storage.persisted(); } catch { /* ignore */ }
+      }
+      // Handle returning from mobile Google Drive redirect sign-in
+      let pendingRedirect = false;
+      try { pendingRedirect = sessionStorage.getItem(DRIVE_REDIRECT_FLAG) === '1'; } catch { /* ignore */ }
+      if (isHttpOrigin() && pendingRedirect) {
+        try {
+          sessionStorage.removeItem(DRIVE_REDIRECT_FLAG);
+          const { auth, authMod } = await ensureFirebase();
+          const res = await authMod.getRedirectResult(auth);
+          if (res) {
+            const cred = authMod.GoogleAuthProvider.credentialFromResult(res);
+            if (cred?.accessToken) {
+              app.drive.user = res.user; app.drive.token = cred.accessToken;
+              app.modal = { type: 'drive' };
+              notify('تم ربط حساب Google Drive بنجاح');
+              await refreshDriveFiles();
+            }
+          }
+        } catch (err) {
+          app.drive.authNotice = friendlyAuthError(err);
+          app.modal = { type: 'drive' };
+        }
+      }
+      if (isHttpOrigin() && new URLSearchParams(location.search).get('openDrive') === '1') {
+        app.modal = { type: 'drive' };
+        try {
+          const u = new URL(location.href);
+          u.searchParams.delete('openDrive');
+          history.replaceState({}, '', u.pathname + u.search + u.hash);
+        } catch { /* ignore */ }
+      }
+      render();
+    })();
+  })();
+  </script>
+</body>
+</html>
